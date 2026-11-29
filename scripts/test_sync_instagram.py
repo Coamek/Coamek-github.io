@@ -591,8 +591,9 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(index.count('<a href='), 3)
         self.assertIn('October 1\u20132, 2026', index)
         self.assertIn('vs. UW-Parkside', index)
-        self.assertIn("Basketball", index)
-        self.assertIn("Women's hockey", index)
+        self.assertNotIn('<h3>', index)
+        self.assertLess(index.index('vs. Denver'), index.index('vs. UW-Parkside'))
+        self.assertLess(index.index('vs. UW-Parkside'), index.index('vs. Boston University'))
         self.assertCountEqual(re.findall(r'href="#([^"]+)"', index), re.findall(r'<h3 id="([^"]+-game-[^"]+)"', rendered))
         self.assertEqual(sync.render_html(rendered, photos), rendered)
         photos.append(photo('104', game={"title": "Wisconsin vs. Illinois", "date": "2027-01-02"}))
@@ -615,6 +616,53 @@ class ImportTests(unittest.TestCase):
             '<!-- photography:game-index:end -->\n</nav>')
         html = html.replace('</body>', '</main></body>')
         (self.root / 'photography.html').write_text(html, encoding='utf-8')
+
+    def test_unified_galleries_sort_events_across_sports_and_preserve_curated_cards(self):
+        self.enable_game_pages()
+        html = (self.root / 'photography.html').read_text(encoding='utf-8')
+        for key in sync.MARKER_KEYS:
+            html = re.sub(r'<!-- instagram:' + key + r':start -->.*?<!-- instagram:' + key + r':end -->',
+                          '', html, flags=re.DOTALL)
+        curated = ('<a class="photo-game-card project" data-curated-gallery id="basketball-game-curated" '
+                   'href="curated.html">\n    <div class="photo-game-heading"><h3>Curated game</h3>'
+                   '<time datetime="2026-11-11">November 11, 2026</time></div>\n</a>')
+        undated = ('<a class="photo-game-card project" data-curated-gallery id="media-day-gallery-curated" '
+                   'href="portraits.html"><div class="photo-game-heading"><h3>Portraits</h3></div></a>')
+        html = html.replace('</main>', '<!-- photography:galleries:start -->\n' + curated + '\n' + undated +
+                            '\n<!-- photography:galleries:end -->\n</main>')
+        photos = [photo('101', game={'title': 'Wisconsin vs. Fairfield', 'date': '2026-11-10'},
+                        timestamp='2026-11-29T01:00:00Z'),
+                  photo('102', category='hockey', game={'title': 'Wisconsin vs. St. Thomas', 'date': '2026-11-14'},
+                        timestamp='2026-11-01T01:00:00Z'),
+                  photo('103', category='media-day', alt='Team portraits - 11/12/26')]
+        pages = {}
+        rendered = sync.render_html(html, photos, game_pages=pages)
+        parser = sync.GameIndexParser()
+        parser.feed(rendered)
+        self.assertEqual([game['title'] for game in parser.games],
+                         ['Wisconsin vs. St. Thomas', 'Team portraits', 'Curated game',
+                          'Wisconsin vs. Fairfield', 'Portraits'])
+        self.assertEqual(len(pages), 3)
+        index = rendered.split('<!-- photography:game-index:start -->')[1].split('<!-- photography:game-index:end -->')[0]
+        self.assertNotIn('<h3>', index)
+        self.assertLess(index.index('St. Thomas'), index.index('Team portraits'))
+        self.assertLess(index.index('Curated game'), index.index('Fairfield'))
+        self.assertEqual(sync.render_html(rendered, photos), rendered)
+        photos.append(photo('104', game={'title': 'Wisconsin vs. Illinois', 'date': '2026-11-15'}))
+        updated = sync.render_html(rendered, photos)
+        parser = sync.GameIndexParser()
+        parser.feed(updated)
+        self.assertEqual(parser.games[0]['title'], 'Wisconsin vs. Illinois')
+        self.assertEqual(len(parser.games), 6)
+        self.assertEqual(updated.count('data-curated-gallery'), 2)
+
+    def test_broken_unified_gallery_markers_stop_before_network_access(self):
+        (self.root / 'photography.html').write_text(
+            '<!-- photography:galleries:start --><!-- photography:galleries:start -->')
+        api = FakeAPI()
+        api.verify_account = lambda _: self.fail('Network must not run with broken gallery markers')
+        with self.assertRaisesRegex(sync.SyncError, 'marker pair for galleries'):
+            self.run_sync(api)
 
     def test_game_cards_link_to_complete_pages_with_carousel_order_and_first_cover(self):
         self.enable_game_pages()
@@ -705,7 +753,7 @@ class ImportTests(unittest.TestCase):
         page = pages['photography-personal-gallery-collection.html']
         self.assertIn('Personal Photography', html)
         self.assertNotIn('photo-gallery-date', page)
-        self.assertIn('Photography / Personal', page)
+        self.assertIn('<p class="case-kicker">Photography</p>', page)
         self.assertIn('3 photos', html)
         self.assertIn('data-no-lightbox src="assets/photography/web/instagram/201.jpg"', html)
         self.assertNotIn('202.jpg', html)
@@ -741,7 +789,7 @@ class ImportTests(unittest.TestCase):
         intro = '<p class="case-section-description media-day-description">The story of the shoot.</p>'
         filename, page = sync.render_game_page((self.root / 'photography.html').read_text(encoding='utf-8'), section, intro)
         self.assertEqual(filename, 'photography-media-day-gallery-curated.html')
-        self.assertIn('Photography / Media Day', page)
+        self.assertIn('<p class="case-kicker">Photography</p>', page)
         self.assertIn(intro, page)
         self.assertIn('<figcaption>Track &amp; Field</figcaption>', page)
         self.assertNotIn('data-lightbox-caption="false"', page)

@@ -268,9 +268,11 @@ def photo_alt(alt_text: object, caption: str, category: str, username: str) -> s
 
 def validate_markers(html: str) -> None:
     spans = []
-    for key in MARKER_KEYS:
-        start = f"<!-- instagram:{key}:start -->"
-        end = f"<!-- instagram:{key}:end -->"
+    unified = '<!-- photography:galleries:' in html
+    marker_pairs = [("galleries", "<!-- photography:galleries:start -->", "<!-- photography:galleries:end -->")] if unified else [
+        (key, f"<!-- instagram:{key}:start -->", f"<!-- instagram:{key}:end -->") for key in MARKER_KEYS
+    ]
+    for key, start, end in marker_pairs:
         if html.count(start) != 1 or html.count(end) != 1:
             raise SyncError(f"photography.html needs exactly one Instagram marker pair for {key}.")
         first, last = html.index(start), html.index(end)
@@ -393,6 +395,8 @@ class GameIndexParser(HTMLParser):
             self.in_heading = True
         elif self.in_heading and tag == "h3":
             self.in_title = True
+        elif self.in_heading and tag == "time":
+            self.current["sort_date"] = max(self.current.get("sort_date", ""), attrs.get("datetime", ""))
 
     def handle_data(self, data):
         if self.in_heading and self.current:
@@ -414,20 +418,17 @@ def render_game_index(html: str) -> str:
         return html
     parser = GameIndexParser()
     parser.feed(html)
-    lines = []
-    for category, label in (("basketball", "Basketball"), ("hockey", "Women's hockey")):
-        games = [game for game in parser.games if game["target"].startswith(f"{category}-game-")]
-        if not games:
-            continue
-        lines.extend(['<div class="game-index-group">', f'    <h3>{label}</h3>', '    <ul>'])
-        for game in games:
-            title = escape(game["title"].removeprefix("Wisconsin "))
-            href = game["href"] or f'#{game["target"]}'
-            lines.extend([f'        <li><a href="{escape(href, quote=True)}">',
-                          f'            <span><span class="game-index-matchup">{title}</span>'
-                          f'<span class="game-index-date">{escape(game["date"])}</span></span>',
-                          '            <span class="game-index-arrow" aria-hidden="true"><svg class="site-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M7 17h10V7"/></svg></span>',
-                          '        </a></li>'])
+    games = sorted(parser.games, key=lambda game: game.get("sort_date", ""), reverse=True)
+    lines = ['<div class="game-index-group">', '    <ul>'] if games else []
+    for game in games:
+        title = escape(game["title"].removeprefix("Wisconsin "))
+        href = game["href"] or f'#{game["target"]}'
+        lines.extend([f'        <li><a href="{escape(href, quote=True)}">',
+                      f'            <span><span class="game-index-matchup">{title}</span>'
+                      f'<span class="game-index-date">{escape(game["date"])}</span></span>',
+                      '            <span class="game-index-arrow" aria-hidden="true"><svg class="site-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M7 17h10V7"/></svg></span>',
+                      '        </a></li>'])
+    if games:
         lines.extend(['    </ul>', '</div>'])
     newline = "\r\n" if "\r\n" in html else "\n"
     prefix = html[html.rfind("\n", 0, html.index(start)) + 1:html.index(start)]
@@ -607,7 +608,7 @@ def render_game_page(html: str, section: str, intro: str = '') -> tuple[str, str
         '<main class="case-main">',
         '    <section class="case-hero" aria-labelledby="case-title">',
         f'        <a class="photo-gallery-back" href="{back}">← Back to Photography</a>',
-        f'        <p class="case-kicker">Photography / {label}</p>',
+        '        <p class="case-kicker">Photography</p>',
         '        <div class="case-hero-copy">',
         f'            <h1 id="case-title">{escape(game["title"])}</h1>',
         *([f'            <p class="case-lede photo-gallery-date">{dates}</p>'] if dates else []),
@@ -649,14 +650,17 @@ def render_html(html: str, photos: list[dict], game_overrides: dict | None = Non
                 key += "-wide" if not collection_pages and photo["width"] > photo["height"] else "-vertical"
             groups[key].append(photo)
     newline = "\r\n" if "\r\n" in html else "\n"
+    unified = '<!-- photography:galleries:start -->' in html
+    cards = []
+    if unified:
+        # Curated cards remain the source for collections that are maintained by hand.
+        for card in re.findall(r'<a\b(?=[^>]*\bdata-curated-gallery(?:\s|>))[^>]*>.*?</a>', html, re.DOTALL):
+            lines = card.splitlines()
+            indent = re.match(r'[ \t]*', lines[-1])[0]
+            cards.append('\n'.join([lines[0], *[line.removeprefix(indent) for line in lines[1:]]]))
     for key in MARKER_KEYS:
         start = f"<!-- instagram:{key}:start -->"
         end = f"<!-- instagram:{key}:end -->"
-        start_pos = html.index(start) + len(start)
-        end_pos = html.index(end)
-        line_start = html.rfind("\n", 0, html.index(start)) + 1
-        prefix = html[line_start:html.index(start)]
-        indent = prefix if not prefix.strip() else ""
         if key in ("basketball", "hockey"):
             figures = render_game_groups(groups[key], key, game_overrides or {})
         elif collection_pages and key == 'personal-vertical':
@@ -672,9 +676,27 @@ def render_html(html: str, photos: list[dict], game_overrides: dict | None = Non
                     filename, page = render_game_page(html, section)
                     game_pages[filename] = page
             figures = [render_game_card(section) for section in sections]
+        if unified:
+            cards.extend(figures)
+            continue
+        start_pos = html.index(start) + len(start)
+        end_pos = html.index(end)
+        line_start = html.rfind("\n", 0, html.index(start)) + 1
+        prefix = html[line_start:html.index(start)]
+        indent = prefix if not prefix.strip() else ""
         figures = [indent + line for figure in figures for line in figure.splitlines()]
         content = newline + (newline.join(figures) + newline if figures else "") + indent
         html = html[:start_pos] + content + html[end_pos:]
+    if unified:
+        # Use the event/shoot date, including the last day of a weekend. Undated
+        # collections stay at the end rather than acquiring an invented date.
+        cards.sort(key=lambda card: max(re.findall(r'<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"', card), default=""), reverse=True)
+        start, end = '<!-- photography:galleries:start -->', '<!-- photography:galleries:end -->'
+        prefix = html[html.rfind("\n", 0, html.index(start)) + 1:html.index(start)]
+        indent = prefix if not prefix.strip() else ""
+        content = newline + newline.join(indent + line if line.strip() else ''
+                                        for card in cards for line in card.splitlines()) + newline + indent
+        html = html[:html.index(start) + len(start)] + content + html[html.index(end):]
     return render_game_index(html)
 
 

@@ -2713,9 +2713,7 @@ body.school-personal-page {
     }
 
     .photography-game-index-groups {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
+        display: block;
     }
 
     .game-index-group + .game-index-group {
