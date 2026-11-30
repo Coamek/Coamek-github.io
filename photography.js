@@ -28,7 +28,9 @@
 
     function planRows(ratios, width, columns) {
         if (columns === 1) return ratios.map((_, index) => [index]);
-        const sorted = [...ratios].sort((left, right) => left - right);
+        // Keep the same portrait scale when a gallery contains mostly landscapes.
+        const portraits = ratios.filter(ratio => ratio <= 1);
+        const sorted = (portraits.length ? portraits : [3 / 4]).sort((left, right) => left - right);
         const median = sorted[Math.floor(sorted.length / 2)];
         const targetHeight = (width - gap * (columns - 1)) / (columns * median);
         const costs = Array(ratios.length + 1).fill(Infinity);

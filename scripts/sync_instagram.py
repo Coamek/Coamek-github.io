@@ -320,44 +320,98 @@ def render_game_dates(dates: set[str]) -> str:
     ) + '</span>'
 
 
-def render_game_groups(photos: list[dict], category: str, overrides: dict) -> list[str]:
+def game_gallery_id(category: str, game: dict) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", game["title"].casefold()).strip("-")
+    return f'{category}-game-{game["date"]}-{slug}'
+
+
+def load_game_extras(root: Path) -> dict[str, list[str]]:
+    """Keep portfolio-only game photographs separate from Instagram's media records."""
+    extras = {}
+    for category in ("basketball", "hockey"):
+        for path in sorted((root / "data").glob(f"photography-{category}-game-*.html")):
+            try:
+                source = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                raise SyncError(f"A readable {path.name} is required for its portfolio-only photographs.") from None
+            figures = re.findall(r'<figure\b[^>]*>.*?</figure>', source, re.DOTALL)
+            if not figures:
+                raise SyncError(f"{path.name} must contain its portfolio-only photograph figures.")
+            gallery_date = re.match(r'photography-(?:basketball|hockey)-game-(\d{4}-\d{2}-\d{2})-', path.stem)
+            for figure in figures:
+                for value in re.findall(r'\bdata-photo-date="([^"]*)"', figure):
+                    try:
+                        date.fromisoformat(value)
+                    except ValueError:
+                        raise SyncError(f"{path.name} contains an invalid photograph date.") from None
+                    if gallery_date and value != gallery_date[1]:
+                        raise SyncError(f"{path.name} contains a photograph from a different game date.")
+                for value in re.findall(r'\bdata-instagram-post-url="([^"]*)"', figure):
+                    clean_permalink(unescape(value))
+                    position = re.search(r'\bdata-instagram-position="([0-9]+)"', figure)
+                    if position is None:
+                        raise SyncError(f"{path.name} needs a carousel position for each saved Instagram photograph.")
+            extras[path.stem.removeprefix("photography-")] = figures
+    return extras
+
+
+def render_game_groups(photos: list[dict], category: str, overrides: dict,
+                       extras: dict[str, list[str]] | None = None) -> list[str]:
     groups = {}
     for photo in photos:
         game = overrides.get(photo["post_id"]) or photo.get("game") or game_from_caption(photo["alt"])
         key = (game["title"].casefold(), game["date"]) if game else photo["post_id"]
-        if game and category == "hockey":
-            event_date = date.fromisoformat(game["date"])
-            # Thursday through Sunday can form one series, including month/year boundaries.
-            if event_date.weekday() >= 3:
-                key = (game["title"].casefold(), event_date.isocalendar()[:2])
         if key not in groups:
             groups[key] = {"game": game, "photos": [], "dates": set()}
         if game:
             groups[key]["dates"].add(game["date"])
         groups[key]["photos"].append(photo)
+    # A locally saved game can appear before its authenticated Instagram import.
+    known_ids = {game_gallery_id(category, group["game"]) for group in groups.values() if group["game"]}
+    for target, figures in (extras or {}).items():
+        if not target.startswith(f'{category}-game-') or target in known_ids:
+            continue
+        event_date = re.match(rf'{category}-game-(\d{{4}}-\d{{2}}-\d{{2}})-', target)
+        title = re.search(r'\bdata-game-title="([^"]+)"', '\n'.join(figures))
+        if not event_date or not title:
+            raise SyncError(f"{target} needs a dated filename and data-game-title to create its own gallery.")
+        game = {"title": unescape(title[1]), "date": event_date[1]}
+        validate_game(game)
+        if game_gallery_id(category, game) != target:
+            raise SyncError(f"{target} must match its game title and date.")
+        groups[(game["title"].casefold(), game["date"])] = {"game": game, "photos": [], "dates": {game["date"]}}
     lines = []
     ordered = sorted(groups.values(), key=lambda group: (
         max(group["dates"]) if group["game"] else timestamp_key(group["photos"][0]["timestamp"]).date().isoformat()
     ), reverse=True)
     for group in ordered:
         game = group["game"]
-        heading_id = f'{category}-game-{group["photos"][0]["post_id"]}'
-        if game:
-            # Keep a game's URL stable when another post is added to the same set.
-            slug = re.sub(r"[^a-z0-9]+", "-", game["title"].casefold()).strip("-")
-            event_key = min(group["dates"])
-            if category == "hockey" and date.fromisoformat(event_key).weekday() >= 3:
-                year, week, _ = date.fromisoformat(event_key).isocalendar()
-                event_key = f"{year}-week-{week:02}"
-            heading_id = f'{category}-game-{event_key}-{slug}'
+        heading_id = game_gallery_id(category, game) if game else f'{category}-game-{group["photos"][0]["post_id"]}'
         title = game["title"] if game else f'{category.capitalize()} photographs'
+        supplemental = (extras or {}).get(heading_id, [])
+        saved_post_figures, portfolio_figures = [], []
+        saved_positions = set()
+        for figure in supplemental:
+            source = re.search(r'\bdata-instagram-post-url="([^"]*)"', figure)
+            if source:
+                position = int(re.search(r'\bdata-instagram-position="([0-9]+)"', figure)[1])
+                key = (urlsplit(unescape(source[1])).path.rstrip("/"), position)
+                # Keep the saved framing and split photographs when the API imports this slide later.
+                saved_positions.add(key)
+                saved_post_figures.append(figure)
+            else:
+                portfolio_figures.append(figure)
         lines.extend([f'<section class="photo-game" aria-labelledby="{heading_id}">',
                       '    <div class="photo-game-heading">',
                       f'        <h3 id="{heading_id}" tabindex="-1">{escape(title)}</h3>'])
         if game:
             lines.append('        ' + render_game_dates(group["dates"]))
         lines.extend(['    </div>', f'    <div class="case-gallery photo-gallery {category}-gallery">'])
-        lines.extend('        ' + render_photo(photo) for photo in group["photos"])
+        imported_figures = [render_photo(photo) for photo in group["photos"]
+                            if (urlsplit(photo["permalink"]).path.rstrip("/"), photo.get("carousel_position")) not in saved_positions]
+        gallery_figures = saved_post_figures + imported_figures + portfolio_figures
+        gallery_figures.sort(key=lambda figure: not bool(re.search(r'<figure\b[^>]*\bdata-gallery-first(?=[\s=>])', figure)))
+        lines.extend('        ' + figure for figure in gallery_figures)
         lines.extend(['    </div>', '</section>'])
     return lines
 
@@ -638,7 +692,8 @@ def render_game_page(html: str, section: str, intro: str = '') -> tuple[str, str
 
 
 def render_html(html: str, photos: list[dict], game_overrides: dict | None = None,
-                game_pages: dict[str, str] | None = None, personal_figures: str = '') -> str:
+                game_pages: dict[str, str] | None = None, personal_figures: str = '',
+                game_extras: dict[str, list[str]] | None = None) -> str:
     validate_markers(html)
     collection_pages = 'photography-index-page' in html
     groups: dict[str, list[dict]] = {key: [] for key in MARKER_KEYS}
@@ -662,7 +717,7 @@ def render_html(html: str, photos: list[dict], game_overrides: dict | None = Non
         start = f"<!-- instagram:{key}:start -->"
         end = f"<!-- instagram:{key}:end -->"
         if key in ("basketball", "hockey"):
-            figures = render_game_groups(groups[key], key, game_overrides or {})
+            figures = render_game_groups(groups[key], key, game_overrides or {}, game_extras)
         elif collection_pages and key == 'personal-vertical':
             figures = render_personal_collection(groups[key], personal_figures)
         elif collection_pages:
@@ -688,7 +743,7 @@ def render_html(html: str, photos: list[dict], game_overrides: dict | None = Non
         content = newline + (newline.join(figures) + newline if figures else "") + indent
         html = html[:start_pos] + content + html[end_pos:]
     if unified:
-        # Use the event/shoot date, including the last day of a weekend. Undated
+        # Use the event/shoot date. Undated
         # collections stay at the end rather than acquiring an invented date.
         cards.sort(key=lambda card: max(re.findall(r'<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"', card), default=""), reverse=True)
         start, end = '<!-- photography:galleries:start -->', '<!-- photography:galleries:end -->'
@@ -1156,6 +1211,7 @@ def run(root: Path, render_only: bool = False, token: str | None = None, api=Non
         raise SyncError("A readable photography.html is required in the repository root.") from None
     validate_markers(html)
     personal_figures = load_curated_personal(root, html)
+    game_extras = load_game_extras(root)
     manifest_path = root / "data/instagram-photos.json"
     manifest = load_manifest(manifest_path)
     config = load_config(root / "data/instagram-config.json")
@@ -1169,7 +1225,7 @@ def run(root: Path, render_only: bool = False, token: str | None = None, api=Non
             apply_image_splits(root, manifest, config["image_splits"], Path(staging), staged_files)
             changed = manifest["photos"] != original_photos
             game_pages = {}
-            output = render_html(html, manifest["photos"], config["game_overrides"], game_pages, personal_figures)
+            output = render_html(html, manifest["photos"], config["game_overrides"], game_pages, personal_figures, game_extras)
             commit_sync(staged_files, html_path, output,
                         manifest_path if changed else None, manifest if changed else None, game_pages)
         return manifest
@@ -1181,7 +1237,7 @@ def run(root: Path, render_only: bool = False, token: str | None = None, api=Non
         updated, staged = stage_sync(root, manifest, config, api, Path(staging), downloader, optimizer, source_preparer)
         apply_image_splits(root, updated, config["image_splits"], Path(staging), staged)
         game_pages = {}
-        output = render_html(html, updated["photos"], config["game_overrides"], game_pages, personal_figures)
+        output = render_html(html, updated["photos"], config["game_overrides"], game_pages, personal_figures, game_extras)
         commit_sync(staged, html_path, output, manifest_path, updated, game_pages)
     return updated
 

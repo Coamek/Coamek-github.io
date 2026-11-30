@@ -566,14 +566,15 @@ class ImportTests(unittest.TestCase):
             escaped = sync.render_html(self.html, photos[:1], {"101": game})
             self.assertIn('&lt;script&gt; &amp; &quot;game&quot;', escaped)
 
-    def test_hockey_weekend_groups_both_games_and_keeps_all_photos(self):
+    def test_hockey_games_on_different_dates_have_separate_galleries(self):
         photos = [photo("101", category="hockey", game={"title": "Wisconsin vs. Boston University", "date": "2026-10-01"}),
                   photo("102", category="hockey", game={"title": "Wisconsin vs. Boston University", "date": "2026-10-02"}),
                   photo("103", category="hockey", game={"title": "Wisconsin vs. Boston University", "date": "2026-10-02"})]
         rendered = sync.render_html(self.html, photos)
-        self.assertEqual(rendered.count('class="photo-game"'), 1)
+        self.assertEqual(rendered.count('class="photo-game"'), 2)
         self.assertEqual(rendered.count('data-instagram-id='), 3)
-        self.assertIn('<time datetime="2026-10-01">October 1</time>\u2013<time datetime="2026-10-02">2, 2026</time>', rendered)
+        self.assertIn('<time datetime="2026-10-01">October 1, 2026</time>', rendered)
+        self.assertIn('<time datetime="2026-10-02">October 2, 2026</time>', rendered)
 
     def test_game_index_refreshes_links_for_imported_and_curated_games(self):
         start, end = '<!-- photography:game-index:start -->', '<!-- photography:game-index:end -->'
@@ -588,8 +589,9 @@ class ImportTests(unittest.TestCase):
         rendered = sync.render_html(html, photos)
         index = rendered.split(start)[1].split(end)[0]
         self.assertNotIn('obsolete', index)
-        self.assertEqual(index.count('<a href='), 3)
-        self.assertIn('October 1\u20132, 2026', index)
+        self.assertEqual(index.count('<a href='), 4)
+        self.assertIn('October 1, 2026', index)
+        self.assertIn('October 2, 2026', index)
         self.assertIn('vs. UW-Parkside', index)
         self.assertNotIn('<h3>', index)
         self.assertLess(index.index('vs. Denver'), index.index('vs. UW-Parkside'))
@@ -598,7 +600,7 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(sync.render_html(rendered, photos), rendered)
         photos.append(photo('104', game={"title": "Wisconsin vs. Illinois", "date": "2027-01-02"}))
         updated = sync.render_html(rendered, photos).split(start)[1].split(end)[0]
-        self.assertEqual(updated.count('<a href='), 4)
+        self.assertEqual(updated.count('<a href='), 5)
         self.assertIn('vs. Illinois', updated)
 
     def test_broken_game_index_markers_stop_before_network_access(self):
@@ -702,6 +704,94 @@ class ImportTests(unittest.TestCase):
         sync.run(self.root, render_only=True)
         self.assertEqual(self.file_state(), state)
 
+    def test_portfolio_only_game_photos_survive_new_posts_and_offline_renders(self):
+        self.enable_game_pages()
+        filename = 'photography-hockey-game-2026-11-15-wisconsin-vs-st-thomas.html'
+        figures = []
+        for index in range(3):
+            source = f'assets/photography/web/hockey/extra-{index}.jpg'
+            path = self.root / source
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'portfolio-only-photo')
+            pin = 'data-gallery-first data-gallery-cover ' if index == 1 else ''
+            figures.append(f'<figure {pin}data-game-title="Wisconsin vs. St. Thomas" data-photo-date="2026-11-15"><img src="{source}" alt="Portfolio photograph {index}" width="1800" height="1200" loading="lazy"></figure>')
+        (self.root / 'data' / filename).write_text('\n'.join(figures), encoding='utf-8')
+        self.run_sync(FakeAPI([image('101', caption='Hockey vs. St. Thomas - 11/14/26')]))
+        page = (self.root / filename).read_text(encoding='utf-8')
+        self.assertIn('datetime="2026-11-15"', page)
+        self.assertEqual(page.count('<figure'), 3)
+        parent = image('100', caption='Hockey vs. St. Thomas - 11/15/26', media_type='CAROUSEL_ALBUM')
+        self.run_sync(FakeAPI([parent], {'100': [image(str(200 + i)) for i in range(9)]}))
+        page = (self.root / filename).read_text(encoding='utf-8')
+        self.assertEqual(page.count('<figure'), 12)
+        self.assertIn('12 photos', (self.root / 'photography.html').read_text(encoding='utf-8'))
+        first = re.search(r'<figure\b[^>]*>.*?</figure>', page, re.DOTALL)[0]
+        self.assertIn('extra-1.jpg', first)
+        self.assertIn('loading="eager"', first)
+        cover = re.search(r'<div class="photo-game-cover">.*?</div>',
+                          (self.root / 'photography.html').read_text(encoding='utf-8'), re.DOTALL)[0]
+        self.assertIn('extra-1.jpg', cover)
+        other_page = (self.root / filename.replace('2026-11-15', '2026-11-14')).read_text(encoding='utf-8')
+        self.assertEqual(other_page.count('<figure'), 1)
+        self.assertNotIn('extra-0.jpg', other_page)
+        self.assertEqual(len(json.loads((self.root / 'data/instagram-photos.json').read_text())['photos']), 10)
+        for index, figure in enumerate(figures):
+            expected = figure.replace('loading="lazy"', 'loading="eager"') if index == 1 else figure
+            self.assertEqual(page.count(expected), 1)
+        state = self.file_state()
+        sync.run(self.root, render_only=True)
+        self.assertEqual(self.file_state(), state)
+        from package_pages import package_site
+        (self.root / 'index.html').write_text('<html></html>')
+        output = self.root / 'public-site'
+        package_site(self.root, output)
+        for index in range(3):
+            self.assertTrue((output / f'assets/photography/web/hockey/extra-{index}.jpg').is_file())
+
+    def test_saved_carousel_crops_and_splits_survive_api_import_without_duplicates(self):
+        self.enable_game_pages()
+        filename = 'photography-hockey-game-2026-11-15-wisconsin-vs-st-thomas.html'
+        src = f'{sync.ASSET_DIRECTORY}/101.jpg'
+        self.set_manifest([photo('101', category='hockey', permalink='https://www.instagram.com/p/OLDER/',
+                                 game={'title': 'Wisconsin vs. St. Thomas', 'date': '2026-11-14'})])
+        # A saved split slide has two figures at the same carousel position.
+        figures = [f'<figure data-game-title="Wisconsin vs. St. Thomas" data-instagram-post-url="{LINK}" data-instagram-position="{position}" data-photo-date="2026-11-15"><img src="{src}" alt="Saved slide" width="1200" height="1800"></figure>'
+                   for position in (0, 1, 1)]
+        (self.root / 'data' / filename).write_text('\n'.join(figures), encoding='utf-8')
+        sync.run(self.root, render_only=True)
+        page = (self.root / filename).read_text(encoding='utf-8')
+        self.assertEqual(page.count('data-instagram-post-url='), 3)
+        self.assertEqual(page.count('<figure'), 3)
+        parent = image('100', caption='Hockey vs. St. Thomas - 11/15/26', media_type='CAROUSEL_ALBUM')
+        self.run_sync(FakeAPI([parent], {'100': [image('201'), image('202')]}))
+        page = (self.root / filename).read_text(encoding='utf-8')
+        self.assertEqual(page.count('data-instagram-post-url='), 3)
+        self.assertEqual(page.count('<figure'), 3)
+        self.assertNotIn('data-instagram-id="201"', page)
+        self.assertNotIn('data-instagram-id="202"', page)
+        state = self.file_state()
+        sync.run(self.root, render_only=True)
+        self.assertEqual(self.file_state(), state)
+
+    def test_invalid_game_extras_stop_before_network_or_writes(self):
+        (self.root / 'data/photography-hockey-game-example.html').write_text('Missing photographs')
+        state = self.file_state()
+        api = FakeAPI()
+        api.verify_account = lambda _: self.fail('Network must not run with invalid portfolio-only photographs')
+        with self.assertRaisesRegex(sync.SyncError, 'must contain'):
+            self.run_sync(api)
+        self.assertEqual(self.file_state(), state)
+
+    def test_game_extras_cannot_include_photographs_from_another_game_date(self):
+        (self.root / 'data/photography-hockey-game-2026-11-14-wisconsin-vs-st-thomas.html').write_text(
+            '<figure data-photo-date="2026-11-15"><img src="extra.jpg"></figure>')
+        state = self.file_state()
+        api = FakeAPI()
+        api.verify_account = lambda _: self.fail('Network must not run with mixed game dates')
+        with self.assertRaisesRegex(sync.SyncError, 'different game date'):
+            self.run_sync(api)
+        self.assertEqual(self.file_state(), state)
+
     def test_split_photographs_stay_in_order_on_game_page(self):
         self.enable_game_pages()
         game = {'title': 'Wisconsin vs. Denver', 'date': '2026-11-02'}
@@ -719,14 +809,17 @@ class ImportTests(unittest.TestCase):
         self.assertLess(page.index('101-bottom.png'), page.index('102.jpg'))
         self.assertEqual(page.count('class="instagram-photo instagram-photo-horizontal"'), 2)
 
-    def test_combined_hockey_weekend_keeps_url_when_second_date_is_added(self):
+    def test_hockey_game_keeps_its_url_when_another_game_is_added(self):
         photos = [photo('101', category='hockey', game={'title': 'Wisconsin vs. Boston', 'date': '2026-10-02'})]
         first = '\n'.join(sync.render_game_groups(photos, 'hockey', {}))
         photos.insert(0, photo('102', category='hockey', game={'title': 'Wisconsin vs. Boston', 'date': '2026-10-01'}))
         second = '\n'.join(sync.render_game_groups(photos, 'hockey', {}))
-        self.assertEqual(sync.game_details(first)[1], sync.game_details(second)[1])
-        self.assertIn('October 1', sync.render_game_card(second))
-        self.assertIn('2 photos', sync.render_game_card(second))
+        sections = sync.GAME_SECTION.findall(second)
+        self.assertEqual(len(sections), 2)
+        self.assertEqual(sync.game_details(first)[1], sync.game_details(sections[0])[1])
+        self.assertNotEqual(sync.game_details(sections[0])[1], sync.game_details(sections[1])[1])
+        self.assertIn('October 1', sync.render_game_card(sections[1]))
+        self.assertIn('1 photo', sync.render_game_card(sections[1]))
 
     def test_failed_page_save_restores_all_portfolio_files(self):
         self.enable_game_pages()
@@ -881,18 +974,19 @@ class ImportTests(unittest.TestCase):
                   photo("102", game={"title": "Wisconsin vs. Denver", "date": "2026-10-03"})]
         self.assertEqual(sync.render_html(self.html, photos).count('class="photo-game"'), 2)
 
-    def test_hockey_weekend_dates_handle_month_year_boundaries_and_nonconsecutive_days(self):
-        for dates, expected in [
-            (("2026-10-31", "2026-11-01"), '<time datetime="2026-10-31">October 31</time>\u2013<time datetime="2026-11-01">November 1, 2026</time>'),
-            (("2026-12-31", "2027-01-01"), '<time datetime="2026-12-31">December 31, 2026</time>\u2013<time datetime="2027-01-01">January 1, 2027</time>'),
-            (("2026-10-16", "2026-10-18"), '<time datetime="2026-10-16">October 16</time> &amp; <time datetime="2026-10-18">18, 2026</time>'),
+    def test_hockey_games_stay_separate_across_month_year_boundaries_and_nonconsecutive_days(self):
+        for dates in [
+            ("2026-10-31", "2026-11-01"),
+            ("2026-12-31", "2027-01-01"),
+            ("2026-10-16", "2026-10-18"),
         ]:
             with self.subTest(dates=dates):
                 photos = [photo(str(index), category="hockey", game={"title": "Wisconsin vs. Boston", "date": event_date})
                           for index, event_date in enumerate(dates, 101)]
                 rendered = sync.render_html(self.html, photos)
-                self.assertEqual(rendered.count('class="photo-game"'), 1)
-                self.assertIn(expected, rendered)
+                self.assertEqual(rendered.count('class="photo-game"'), 2)
+                for event_date in dates:
+                    self.assertIn(f'<time datetime="{event_date}">', rendered)
 
     def test_api_or_download_failure_preserves_all_files(self):
         original = self.file_state()

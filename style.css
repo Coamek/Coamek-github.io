@@ -2768,6 +2768,14 @@ body.school-personal-page {
     transition: transform 220ms ease;
 }
 
+.photo-game-cover:has(> img[data-preserve-framing]) {
+    aspect-ratio: auto;
+}
+
+.photo-game-cover img[data-preserve-framing] {
+    height: auto;
+}
+
 .photo-game-count {
     position: absolute;
     right: 12px;
@@ -2809,6 +2817,10 @@ body.school-personal-page {
 @media (hover: hover) {
     .photo-game-card:hover .photo-game-cover img {
         transform: scale(1.025);
+    }
+
+    .photo-game-card:hover .photo-game-cover img[data-preserve-framing] {
+        transform: none;
     }
 
     .photo-game-card:hover :is(h3, .photo-game-open),
