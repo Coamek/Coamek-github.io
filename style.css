@@ -3,12 +3,13 @@
     --paper: #f2f0e9;
     --ink: #1c1d1a;
     --muted: #6b6a63;
-    --rule: #d5d2c9;
+    --rule: transparent;
     --accent: #315ee8;
     --accent-on-dark: #8eacff;
     --display: "Geist", "SF Pro Display", "Segoe UI", sans-serif;
     --body: "Geist", "SF Pro Text", "Segoe UI", sans-serif;
     --script: "Bodoni Moda", Georgia, serif;
+    --site-header-height: 94px;
 }
 
 @font-face {
@@ -27,6 +28,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--site-header-height);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -58,18 +60,35 @@ a {
     text-decoration: none;
 }
 
+.site-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -0.125em;
+    overflow: visible;
+}
+
 a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 5px;
 }
 
 .site-header {
-    position: relative;
-    min-height: 94px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-height: var(--site-header-height);
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     border-bottom: 1px solid var(--rule);
+    background: var(--paper);
 }
 
 .home-header {
@@ -428,6 +447,7 @@ a:focus-visible {
 }
 
 .about {
+    --rule: #555650;
     display: grid;
     grid-template-columns: 1fr;
     gap: 0;
@@ -470,7 +490,7 @@ a:focus-visible {
     height: auto;
     aspect-ratio: 3 / 4;
     justify-self: end;
-    border: 1px solid #555650;
+    border: 1px solid var(--rule);
     object-fit: cover;
     object-position: center;
 }
@@ -496,8 +516,8 @@ a:focus-visible {
     gap: 24px;
     margin-top: 32px;
     padding: 18px 0;
-    border-top: 1px solid #555650;
-    border-bottom: 1px solid #555650;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
 }
 
 .freelance-label,
@@ -540,7 +560,6 @@ a:focus-visible {
 
 .about-fact {
     padding-top: 16px;
-    border-top: 1px solid #555650;
 }
 
 .fact-label {
@@ -576,7 +595,7 @@ a:focus-visible {
     gap: 30px;
     margin-top: 30px;
     padding-top: 16px;
-    border-top: 1px solid #555650;
+    border-top: 1px solid var(--rule);
 }
 
 .personal-label {
@@ -629,7 +648,7 @@ a:focus-visible {
     grid-template-columns: 118px 1fr;
     gap: 12px;
     padding: 10px 0;
-    border-top: 1px solid #555650;
+    border-top: 1px solid var(--rule);
 }
 
 .favorite-list dt {
@@ -686,6 +705,30 @@ a:focus-visible {
     border-top: 1px solid var(--rule);
     color: var(--muted);
     font-size: 11px;
+}
+
+.case-page .footer-bottom {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.footer-bottom .back-to-top {
+    gap: 8px;
+    padding: 0 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.footer-bottom a > .site-icon {
+    margin-left: 0.35em;
+}
+
+.footer-bottom .back-to-top:hover {
+    background: var(--accent);
+    color: var(--paper);
 }
 
 .case-main {
@@ -1357,6 +1400,20 @@ body.school-personal-page {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.sonics-motion-gallery video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--ink);
+}
+
+.sonics-motion-gallery > figure::after {
+    content: none;
+}
+
 @media (min-width: 601px) {
     .sonics-uniform-gallery > figure:last-child {
         grid-column: 1 / -1;
@@ -1536,8 +1593,7 @@ body.school-personal-page {
 
 .football-gallery-featured {
     display: grid;
-    width: 66.666%;
-    max-width: 850px;
+    width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     margin: 0 auto 20px;
@@ -1554,6 +1610,40 @@ body.school-personal-page {
 
 .case-gallery-format-pair--tall-first {
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+}
+
+.cross-country-section .case-gallery {
+    margin-inline: auto;
+}
+
+@media (min-width: 601px) {
+    .cross-country-section .case-gallery-format-pair {
+        grid-template-columns: minmax(0, 0.703125fr) minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 901px) {
+    .cross-country-section .case-gallery-two,
+    .football-gallery-featured {
+        width: calc((100% - 28px) * 2 / 3 + 14px);
+    }
+
+    .cross-country-section .case-gallery-format-pair {
+        width: calc((100% - 28px) * 1.703125 / 3 + 14px);
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .cross-country-section .case-gallery-format-pair {
+        width: calc((100% - 14px) * 1.703125 / 2 + 14px);
+    }
+}
+
+@media (max-width: 600px) {
+    .cross-country-section .case-gallery-format-pair > figure:first-child {
+        width: 70.3125%;
+        justify-self: center;
+    }
 }
 
 .made-hoops-variants--pair-story {
@@ -1824,7 +1914,7 @@ body.school-personal-page {
     }
 
     .football-gallery-featured {
-        width: 82%;
+        width: 100%;
     }
 
     .case-gallery-three {
@@ -1833,13 +1923,17 @@ body.school-personal-page {
 }
 
 @media (max-width: 600px) {
+    :root {
+        --site-header-height: 74px;
+    }
+
     body {
         padding-right: 20px;
         padding-left: 20px;
     }
 
     .site-header {
-        min-height: 74px;
+        min-height: var(--site-header-height);
         grid-template-columns: auto 1fr;
     }
 
@@ -1855,7 +1949,7 @@ body.school-personal-page {
         display: none;
         position: fixed;
         z-index: 10;
-        top: 74px;
+        top: var(--site-header-height);
         right: 0;
         bottom: 0;
         left: 0;
@@ -2248,7 +2342,7 @@ body.school-personal-page {
     margin: auto;
     padding: 64px 24px 20px;
     overflow: auto;
-    border: 1px solid rgb(255 255 255 / 14%);
+    border: 0;
     background: #111214;
     color: #fff;
     box-shadow: 0 28px 90px rgb(0 0 0 / 38%);
@@ -2279,7 +2373,7 @@ body.school-personal-page {
     width: 100%;
     max-width: calc(96vw - 48px);
     padding-top: 12px;
-    border-top: 1px solid rgb(255 255 255 / 18%);
+    border-top: 0;
     color: #d8d8d8;
     font-size: 14px;
     line-height: 1.4;
@@ -2295,7 +2389,7 @@ body.school-personal-page {
     height: 44px;
     padding: 0;
     place-items: center;
-    border: 1px solid rgb(255 255 255 / 35%);
+    border: 0;
     border-radius: 50%;
     background: rgb(255 255 255 / 9%);
     color: #fff;
@@ -2490,7 +2584,319 @@ body.school-personal-page {
     }
 }
 
-/* Photography rows share the available width without empty grid cells. */
+.photography-page .photography-hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: clamp(28px, 4vw, 64px);
+    margin-top: 22px;
+}
+
+.photography-page .photography-hero-layout .case-hero-copy {
+    min-width: 0;
+    margin-top: 0;
+}
+
+.photography-page .photography-game-index {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-left: 28px;
+}
+
+.photography-game-index h2 {
+    flex-shrink: 0;
+    margin: 0 0 18px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.photography-game-index-groups {
+    min-height: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+}
+
+.photography-game-index-groups:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.photography-game-index-groups a:focus-visible {
+    outline-offset: -2px;
+}
+
+.game-index-group + .game-index-group {
+    margin-top: 20px;
+}
+
+.game-index-group h3 {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.game-index-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.game-index-group a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 9px 0;
+}
+
+.game-index-matchup {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.game-index-date {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.game-index-arrow {
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.game-index-group a:hover .game-index-matchup {
+    color: var(--accent);
+}
+
+@media (min-width: 901px) {
+    .photography-page .photography-hero-layout h1 {
+        font-size: clamp(66px, 7.8vw, 112px);
+    }
+
+    .photography-page .photography-game-index {
+        align-self: stretch;
+        contain: size;
+    }
+
+    .photography-game-index-groups {
+        flex: 1;
+        max-height: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .photography-page .photography-hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .photography-page .photography-game-index {
+        padding: 24px 0 0;
+    }
+
+    .photography-game-index-groups {
+        display: block;
+    }
+
+    .game-index-group + .game-index-group {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .photography-game-index-groups {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.photography-page .instagram-game-groups:empty {
+    display: none;
+}
+
+.photography-index-page .photo-collection-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 24px;
+}
+
+.photography-index-page .photo-collection-section > .case-section-head {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+.photography-index-page .instagram-game-groups {
+    display: contents;
+}
+
+.photo-game-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    scroll-margin-top: 24px;
+}
+
+.photo-game-cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: var(--rule);
+}
+
+.photo-game-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 220ms ease;
+}
+
+.photo-game-cover:has(> img[data-preserve-framing]) {
+    aspect-ratio: auto;
+}
+
+.photo-game-cover img[data-preserve-framing] {
+    height: auto;
+}
+
+.photo-game-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 10px;
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.photography-page .photo-game-card .photo-game-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 16px 0 12px;
+}
+
+.photography-page .photo-game-card h3 {
+    font-size: clamp(19px, 2vw, 24px);
+}
+
+.photo-game-open {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+}
+
+.photo-game-card:focus-visible,
+.photo-gallery-back:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+}
+
+@media (hover: hover) {
+    .photo-game-card:hover .photo-game-cover img {
+        transform: scale(1.025);
+    }
+
+    .photo-game-card:hover .photo-game-cover img[data-preserve-framing] {
+        transform: none;
+    }
+
+    .photo-game-card:hover :is(h3, .photo-game-open),
+    .photo-gallery-back:hover {
+        color: var(--accent);
+    }
+}
+
+.photo-gallery-back {
+    display: inline-block;
+    margin-bottom: 32px;
+    font-size: 14px;
+}
+
+.photography-game-page .case-hero h1 {
+    max-width: 1100px;
+    font-size: clamp(38px, 6.5vw, 92px);
+    line-height: 1.04;
+    overflow-wrap: break-word;
+}
+
+.photo-gallery-date {
+    color: var(--muted);
+}
+
+.photo-gallery-total {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .photography-index-page .photo-collection-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .photography-index-page .photo-collection-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.photography-page .photo-game + .photo-game,
+.photography-page .instagram-game-groups:has(.photo-game) + .photo-game {
+    margin-top: 42px;
+}
+
+.photography-page .photo-game-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: 18px;
+}
+
+.photography-page .photo-game-heading h3 {
+    margin: 0;
+    font: 600 clamp(21px, 3vw, 26px)/1.2 var(--display);
+    scroll-margin-top: 24px;
+}
+
+.photography-page .photo-game-heading time,
+.photography-page .photo-game-heading .photo-game-dates {
+    color: var(--muted);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Keep landscapes compact while balancing photographs into shared rows. */
+.photography-page .photo-gallery > :is(.instagram-photo-horizontal, .basketball-photo-horizontal, .hockey-photo-horizontal) {
+    grid-column: span 2;
+}
+
 .photography-page .photo-flow {
     --gallery-columns: 4;
     display: block;
