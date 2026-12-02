@@ -76,6 +76,17 @@ Preserve the config's other fields. A child image override can put one slide of 
 
 ## Local checks
 
+For split-photo export borders, an `image_splits` entry can include `trim_rows`,
+mapping each half to `[rows_from_top, rows_from_bottom]` at the cached source's
+native resolution. For example, `"trim_rows": {"top": [0, 4], "bottom": [2, 2]}`
+removes four rows from the end of the top photograph and two rows from each end
+of the bottom photograph. Crops keep their full width and use lossless PNGs;
+the cached source stays untouched. The manifest records the removed rows and
+updated dimensions. Every sync and offline render reapplies the configured
+trims, including when an export is missing. Omit a half or set `[0, 0]` to keep
+that half untrimmed. The Bemidji State pair uses this setting to exclude its
+export border and split seam.
+
 Use Python 3.11 or newer in a virtual environment:
 
 ```sh

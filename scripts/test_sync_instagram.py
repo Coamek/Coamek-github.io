@@ -1156,6 +1156,64 @@ class SplitImageTests(unittest.TestCase):
         sync.run(self.root, render_only=True)
         self.assertEqual(self.state(), stable)
 
+    def test_trimmed_exports_preserve_pixels_and_survive_sync_and_missing_file(self):
+        self.config["image_splits"]["101"]["trim_rows"] = {"top": [0, 1], "bottom": [1, 1]}
+        self.save_config()
+        original_bytes = self.source.read_bytes()
+        # Cache the native source, as with a previously imported Instagram pair.
+        native = self.source.with_name("101-source.png")
+        with self.Image.open(self.source) as original:
+            original.save(native, "PNG")
+        saved = photo(width=12, height=8, split_source={
+            "src": f"{sync.ASSET_DIRECTORY}/101-source.png", "width": 12, "height": 8})
+        (self.root / "data/instagram-photos.json").write_text(json.dumps({
+            "version": 1, "photos": [saved], "pending": []}))
+        native_bytes = native.read_bytes()
+        api = FakeAPI([image()])
+        def no_download(_):
+            self.fail("The cached source must be reused for trimmed exports")
+        result = sync.run(self.root, token="TOKEN", api=api, downloader=no_download)
+        with self.Image.open(native) as original:
+            for part, bounds in zip(result["photos"][0]["parts"], ((0, 0, 12, 3), (0, 5, 12, 7))):
+                with self.Image.open(self.root / part["src"]) as exported:
+                    self.assertEqual(exported.tobytes(), original.crop(bounds).tobytes())
+                    self.assertEqual(exported.size, (part["width"], part["height"]))
+        self.assertEqual(self.source.read_bytes(), original_bytes)
+        self.assertEqual(native.read_bytes(), native_bytes)
+        sync.load_manifest(self.root / "data/instagram-photos.json")
+        stable = self.state()
+        sync.run(self.root, render_only=True)
+        self.assertEqual(self.state(), stable)
+        # Authenticated sync rebuilds manifest key order; the saved crops stay identical.
+        synced = sync.run(self.root, token="TOKEN", api=api, downloader=no_download)
+        self.assertEqual(synced, result)
+        stable = self.state()
+        (self.root / f"{sync.ASSET_DIRECTORY}/101-bottom.png").unlink()
+        sync.run(self.root, token="TOKEN", api=api, downloader=no_download)
+        self.assertEqual(self.state(), stable)
+
+    def test_invalid_trim_settings_preserve_existing_files(self):
+        for trims in (None, {"left": [0, 1]}, {"top": [True, 0]}, {"top": [-1, 0]},
+                      {"top": [0]}, {"top": [0, 1.5]}, {"top": [2, 2]}):
+            self.config["image_splits"]["101"]["trim_rows"] = trims
+            self.save_config()
+            original = self.state()
+            with self.subTest(trims=trims), self.assertRaisesRegex(sync.SyncError, "trim_rows"):
+                sync.run(self.root, render_only=True)
+            self.assertEqual(self.state(), original)
+
+    def test_trimmed_manifest_rejects_unaccounted_or_misplaced_rows(self):
+        self.config["image_splits"]["101"]["trim_rows"] = {"top": [0, 1]}
+        self.save_config()
+        result = sync.run(self.root, render_only=True)
+        manifest_path = self.root / "data/instagram-photos.json"
+        for first, last in (([0, 0], [0, 0]), ([0, 0], [1, 0]), ([0, -1], [0, 0])):
+            result["photos"][0]["parts"][0]["trim_rows"] = first
+            result["photos"][0]["parts"][1]["trim_rows"] = last
+            manifest_path.write_text(json.dumps(result))
+            with self.subTest(first=first, last=last), self.assertRaises(sync.SyncError):
+                sync.load_manifest(manifest_path)
+
     def test_future_sync_keeps_parts_without_redownloading_source_and_restores_missing_part(self):
         api = FakeAPI([image()])
         def unexpected_download(_):

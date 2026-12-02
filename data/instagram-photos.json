@@ -59,15 +59,23 @@
           "part": "top",
           "src": "assets/photography/web/instagram/18147081631720628-top.png",
           "width": 3068,
-          "height": 2045,
-          "alt": "badgers women’s hockey vs. bemidji state - 11/21/26 (top photograph)"
+          "height": 2041,
+          "alt": "badgers women’s hockey vs. bemidji state - 11/21/26 (top photograph)",
+          "trim_rows": [
+            0,
+            4
+          ]
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/18147081631720628-bottom.png",
           "width": 3068,
-          "height": 2045,
-          "alt": "badgers women’s hockey vs. bemidji state - 11/21/26 (bottom photograph)"
+          "height": 2041,
+          "alt": "badgers women’s hockey vs. bemidji state - 11/21/26 (bottom photograph)",
+          "trim_rows": [
+            2,
+            2
+          ]
         }
       ]
     },
@@ -261,7 +269,29 @@
       "game": {
         "title": "Wisconsin vs. Bemidji State",
         "date": "2026-11-21"
-      }
+      },
+      "split_source": {
+        "src": "assets/photography/web/instagram/17998730898073198-source.png",
+        "width": 3068,
+        "height": 4090
+      },
+      "split_at": 0.5,
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/17998730898073198-top.png",
+          "width": 3068,
+          "height": 2045,
+          "alt": "Wisconsin and Bemidji State players tracking the puck near the boards"
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/17998730898073198-bottom.png",
+          "width": 3068,
+          "height": 2045,
+          "alt": "A Wisconsin player carrying the puck between Bemidji State defenders"
+        }
+      ]
     },
     {
       "id": "17902178199393297",

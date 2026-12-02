@@ -94,6 +94,11 @@ def load_config(path: Path) -> dict:
                 or not 0 < settings["at"] < 1
                 or any(not isinstance(settings.get(key, ""), str) for key in ("alt_top", "alt_bottom"))):
             raise SyncError("Each image split needs an at fraction between 0 and 1, or false to keep the image whole.")
+        trims = settings.get("trim_rows", {})
+        if not isinstance(trims, dict) or set(trims) - {"top", "bottom"}:
+            raise SyncError("Split trim_rows must map top or bottom to [first rows, last rows].")
+        for trim in trims.values():
+            validate_trim_rows(trim)
     if not isinstance(games, dict):
         raise SyncError("game_overrides must map post IDs to game titles and dates.")
     for post_id, game in games.items():
@@ -102,6 +107,12 @@ def load_config(path: Path) -> dict:
     return {"username": username, "api_version": version, "category_overrides": overrides,
             "login_method": login_method, "instagram_account_id": account_id, "image_splits": splits,
             "game_overrides": games}
+
+
+def validate_trim_rows(trim: object) -> None:
+    if (not isinstance(trim, list) or len(trim) != 2
+            or any(type(value) is not int or value < 0 for value in trim)):
+        raise SyncError("Split trim_rows must contain two nonnegative integer row counts.")
 
 
 def validate_game(game: object) -> None:
@@ -216,8 +227,16 @@ def load_manifest(path: Path) -> dict:
                         or type(part.get("height")) is not int or not 0 < part["height"] < split_source["height"]
                         or not isinstance(part.get("alt"), str)):
                     raise SyncError("The Instagram manifest contains an invalid split image part.")
-            if sum(part["height"] for part in parts) != split_source["height"]:
-                raise SyncError("Split image parts must cover the entire source photograph.")
+                validate_trim_rows(part.get("trim_rows", [0, 0]))
+            covered_height = sum(part["height"] + sum(part.get("trim_rows", [0, 0])) for part in parts)
+            if covered_height != split_source["height"]:
+                raise SyncError("Split image parts and trimmed rows must cover the entire source photograph.")
+            if any("trim_rows" in part for part in parts):
+                if "split_at" not in photo:
+                    raise SyncError("Trimmed image parts need a saved split position.")
+                boundary = round(split_source["height"] * photo["split_at"])
+                if parts[0]["height"] + sum(parts[0].get("trim_rows", [0, 0])) != boundary:
+                    raise SyncError("Trimmed image parts must match the saved split position.")
         clean_permalink(photo.get("permalink"))
         timestamp_key(photo.get("timestamp"))
     for pending in manifest["pending"]:
@@ -1028,6 +1047,11 @@ def apply_image_splits(root: Path, manifest: dict, splits: dict,
                     raise SyncError("The split position must leave two nonempty photographs.")
                 parts = []
                 for name, top, bottom in (("top", 0, boundary), ("bottom", boundary, source.height)):
+                    trim = (settings or {}).get("trim_rows", {}).get(name, [0, 0])
+                    top += trim[0]
+                    bottom -= trim[1]
+                    if top >= bottom:
+                        raise SyncError("Split trim_rows must leave a nonempty photograph.")
                     relative = f'{ASSET_DIRECTORY}/{photo["id"]}-{name}.png'
                     staged = staging / Path(relative).name
                     cropped = source.crop((0, top, source.width, bottom))
@@ -1045,6 +1069,8 @@ def apply_image_splits(root: Path, manifest: dict, splits: dict,
                     parts.append({"part": name, "src": relative, "width": source.width,
                                   "height": bottom - top,
                                   "alt": (settings or {}).get(f"alt_{name}") or f'{photo["alt"]} ({name} photograph)'})
+                    if any(trim):
+                        parts[-1]["trim_rows"] = trim
                 photo["parts"] = parts
                 photo["split_at"] = boundary / source.height
         except (UnidentifiedImageError, OSError, ValueError) as error:

@@ -9,6 +9,18 @@
     "18130646782823339": { "title": "Wisconsin vs. Minnesota State", "date": "2026-10-16" }
   },
   "image_splits": {
+    "17998730898073198": {
+      "at": 0.5,
+      "alt_top": "Wisconsin and Bemidji State players tracking the puck near the boards",
+      "alt_bottom": "A Wisconsin player carrying the puck between Bemidji State defenders"
+    },
+    "18147081631720628": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [0, 4],
+        "bottom": [2, 2]
+      }
+    },
     "18129220813852542": {
       "at": 0.5,
       "alt_top": "Wisconsin basketball player number 15 surrounded by Oklahoma State defenders",
