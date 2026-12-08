@@ -391,7 +391,7 @@ a:focus-visible {
 }
 
 @media (hover: hover) {
-    .project:hover .project-caption h3 {
+    .project:hover .project-caption :is(h3, h4) {
         color: var(--accent);
     }
 }
@@ -418,12 +418,12 @@ a:focus-visible {
     padding-top: 15px;
 }
 
-.project-caption h3,
+.project-caption :is(h3, h4),
 .project-caption p {
     margin: 0;
 }
 
-.project-caption h3 {
+.project-caption :is(h3, h4) {
     font-size: 26px;
     font-weight: 600;
     line-height: 1.2;
@@ -739,6 +739,10 @@ a:focus-visible {
 
 .case-page {
     --accent: #39613f;
+}
+
+.nba2k-page {
+    --accent: #c4050c;
 }
 
 .photography-page {
@@ -1817,7 +1821,7 @@ body.school-personal-page {
         gap: 42px 18px;
     }
 
-    .project-caption h3 {
+    .project-caption :is(h3, h4) {
         font-size: 20px;
     }
 
@@ -2063,7 +2067,7 @@ body.school-personal-page {
         grid-column: 1;
     }
 
-    .project-caption h3 {
+    .project-caption :is(h3, h4) {
         font-size: 18px;
     }
 
@@ -2951,4 +2955,303 @@ body.school-personal-page {
     .photography-page .photo-flow {
         --gallery-columns: 1;
     }
+}
+
+/* Portfolio disciplines share the existing project grid and case-page styles. */
+.work-categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 48px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.work-category {
+    min-width: 0;
+}
+
+.work-category .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.work-category .project-image {
+    aspect-ratio: 1616 / 1264;
+}
+
+.work-category .project-caption {
+    flex-direction: column;
+    gap: 8px;
+}
+
+.work-category-heading {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.work-category-heading h3 {
+    margin: 0;
+    font: 600 clamp(28px, 4vw, 40px)/1.1 var(--display);
+}
+
+.image-nba2k {
+    display: grid;
+    align-items: center;
+    background: #141923;
+}
+
+.image-nba2k img {
+    height: auto;
+    object-fit: contain;
+}
+
+.image-olbrich {
+    background: #1e504c;
+    color: #fefefe;
+}
+
+.image-olbrich .project-number {
+    color: var(--ink);
+}
+
+.olbrich-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7%;
+    padding: 8% 7%;
+    color: #f5f2e7;
+    background: #1e504c;
+    isolation: isolate;
+}
+
+.olbrich-cover-identity {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 2.5vw, 34px);
+    min-height: 0;
+    text-align: center;
+}
+
+/* Render the transparent stacked brand mark in white on the green cover. */
+.project-image .olbrich-cover-logo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.olbrich-cover-label {
+    color: #fff;
+    font-size: clamp(11px, 1.15vw, 16px);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    opacity: 1;
+}
+
+.olbrich-cover-phone {
+    flex: 0 0 34%;
+    padding: clamp(4px, 0.55vw, 8px);
+    border: 1px solid rgb(245 242 231 / 35%);
+    border-radius: clamp(15px, 2.4vw, 30px);
+    background: #101b18;
+    box-shadow: 0 16px 30px rgb(0 0 0 / 24%);
+    overflow: hidden;
+}
+
+.project-image .olbrich-cover-screen {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(10px, 1.8vw, 23px);
+    object-fit: contain;
+}
+
+.project:hover .olbrich-cover img {
+    transform: none;
+}
+
+.prototype-embed {
+    display: block;
+    width: 100%;
+    height: clamp(450px, 75vh, 900px);
+    border: 1px solid #d7d5ce;
+    background: #fff;
+}
+
+.prototype-fallback {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.prototype-fallback a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .work > .section-heading {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .work-categories {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 64px;
+    }
+
+}
+
+@media (min-width: 601px) and (max-width: 760px) {
+    .home-header + main .contact {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+}
+
+.project-upcoming-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12% 8%;
+    container-type: inline-size;
+}
+
+.image-redacted {
+    background: #202320;
+    color: #f2f0e9;
+}
+
+.image-marathon-ux {
+    background: #d7fa49;
+    color: #1c1d1a;
+}
+
+.project-upcoming-cover .project-number {
+    color: var(--ink);
+}
+
+.project-upcoming-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    text-align: center;
+}
+
+.project-upcoming-status {
+    padding: 7px 12px;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.project-upcoming-title {
+    max-width: 100%;
+    font: 600 clamp(22px, 8cqw, 58px)/1 var(--display);
+    letter-spacing: -0.045em;
+}
+
+.image-redacted .project-upcoming-title {
+    font-family: monospace;
+    letter-spacing: -0.06em;
+}
+
+.project-upcoming-detail {
+    font-size: clamp(11px, 2.8cqw, 18px);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+.project-coming-soon:hover .project-caption h4 {
+    color: inherit;
+}
+
+.olbrich-team {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.olbrich-team h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.olbrich-team p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .olbrich-team {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.olbrich-personas > div {
+    padding-top: 20px;
+    border-top: 1px solid rgb(28 29 26 / 18%);
+}
+
+.olbrich-personas .eyebrow {
+    margin-bottom: 12px;
+    font-size: 10px;
+}
+
+.olbrich-personas .olbrich-persona-needs {
+    margin-top: 16px;
+}
+
+.olbrich-imagery-copy {
+    max-width: 760px;
+    margin-top: 32px;
+}
+
+.olbrich-imagery-copy h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.prototype-task {
+    max-width: 900px;
+    margin-bottom: 28px;
+    padding: clamp(20px, 3vw, 32px);
+    border-left: 3px solid #1c4f4b;
+    background: rgb(28 79 75 / 6%);
+}
+
+.prototype-task h3 {
+    margin: 0 0 16px;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.prototype-task > p:not(.eyebrow) {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.prototype-task > p:last-child {
+    margin-bottom: 0;
 }
