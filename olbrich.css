@@ -10,7 +10,7 @@ body.olbrich-page {
 }
 
 .olbrich-page .case-main { max-width: 1440px; }
-.olbrich-page .site-header { border-bottom: var(--olbrich-line); }
+.olbrich-page .site-header { grid-template-columns: auto minmax(0, 1fr); border-bottom: var(--olbrich-line); }
 .olbrich-page .case-section { padding: 72px 0; }
 .olbrich-page h2 { font-family: var(--display); }
 .olbrich-page p { text-wrap: pretty; }

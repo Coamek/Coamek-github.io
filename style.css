@@ -2996,14 +2996,11 @@ body.school-personal-page {
 }
 
 .image-nba2k {
-    display: grid;
-    align-items: center;
     background: #141923;
 }
 
 .image-nba2k img {
-    height: auto;
-    object-fit: contain;
+    object-position: left center;
 }
 
 .image-olbrich {
