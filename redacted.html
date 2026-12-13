@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redacted Video Game UI/UX | Connor Oamek</title>
+    <meta name="description" content="UI/UX and pixel art by Connor Oamek for Redacted, a 2.5D JRPG about reclaiming stolen language through word-based combat. A five-person class project.">
+    <meta name="theme-color" content="#f2f0e9">
+    <meta property="og:site_name" content="Connor Oamek">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Redacted Video Game UI/UX | Connor Oamek">
+    <meta property="og:description" content="Combat interfaces, menus, and pixel art for a 2.5D JRPG about reclaiming stolen language.">
+    <meta property="og:url" content="https://connoroamek.me/redacted.html">
+    <meta property="og:image" content="https://connoroamek.me/social-preview.png">
+    <meta property="og:image:secure_url" content="https://connoroamek.me/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Redacted Video Game UI/UX | Connor Oamek">
+    <meta name="twitter:description" content="Combat interfaces, menus, and pixel art for a 2.5D JRPG about reclaiming stolen language.">
+    <meta name="twitter:image" content="https://connoroamek.me/social-preview.png">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preload" href="assets/redacted/web/fonts/oxanium-variable.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="license" href="assets/redacted/web/fonts/oxanium-OFL.txt">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400;1,500;1,600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="redacted.css">
+</head>
+<body id="top" class="case-page ui-ux-page redacted-page">
+    <header class="site-header">
+        <a class="wordmark" href="index.html#top" aria-label="Connor Oamek, home">CO<span>.</span></a>
+        <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+            <a href="index.html#work">All Work <span aria-hidden="true"><svg class="site-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+            <a href="index.html#contact">Contact</a>
+            <a href="https://www.linkedin.com/in/connor-oamek/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+    </header>
+
+    <main class="case-main">
+        <section class="case-hero" aria-labelledby="case-title">
+            <div class="case-hero-copy">
+                <p class="case-kicker">UI/UX Design · Class team project</p>
+                <h1 id="case-title"><img class="redacted-title-logo" src="assets/redacted/web/ui/red-wordmark.png" alt="Redacted" width="3265" height="607" fetchpriority="high" decoding="async" data-no-lightbox><span>Video Game UI/UX</span></h1>
+                <p class="case-lede">UI/UX and pixel art for a 2.5D JRPG where players combine words to reclaim a stolen language. I worked on combat interfaces, menus, and character assets as part of a five-person class team.</p>
+                <div class="redacted-hero-actions">
+                    <a class="redacted-play-link" href="https://haugdigity.itch.io/redacted" target="_blank" rel="noopener noreferrer">Get the game on itch.io <span aria-hidden="true"><svg class="site-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+                    <span class="redacted-build-note">Playtest build · Windows &amp; macOS</span>
+                </div>
+            </div>
+            <div class="case-meta">
+                <div><p class="case-meta-label">Project</p><p class="case-meta-value">Class team · Fall 2026</p></div>
+                <div><p class="case-meta-label">My role</p><p class="case-meta-value">UI/UX &amp; pixel asset creation</p></div>
+                <div><p class="case-meta-label">Game engine</p><p class="case-meta-value">Unity</p></div>
+            </div>
+        </section>
+
+        <nav class="redacted-project-nav" aria-label="Project sections">
+            <a href="#visual-language">Visual language <span aria-hidden="true">↘</span></a>
+            <a href="#combat">Combat UI <span aria-hidden="true">↘</span></a>
+            <a href="#progression">Menus &amp; progression <span aria-hidden="true">↘</span></a>
+            <a href="#concepts">Concepts <span aria-hidden="true">↘</span></a>
+            <a href="#sprites">Pixel art <span aria-hidden="true">↘</span></a>
+        </nav>
+
+        <div class="case-gallery redacted-cover">
+            <figure><img src="assets/redacted/web/combat-overview.webp" alt="Redacted combat in a neon city, showing the objective, player health, enemy health, word cards, and gauge" width="1920" height="1080" fetchpriority="high" decoding="async"><figcaption>Combat interface · Game build · Unity implementation by Garrett Oamek</figcaption></figure>
+        </div>
+
+        <section class="case-overview redacted-overview" aria-label="Game overview and team contributions">
+            <div class="case-overview-copy">
+                <p>Mariam, a former redactor with chip-programming knowledge, rebels against a regime that erases language. Players combine words into combat actions to recover stolen vocabulary.</p>
+                <p>A tutorial introduces word-based combat before players explore Mariam’s home district, skill tree, and deck builder. The interface connects word choices, combat feedback, and progression.</p>
+                <p>I created the moodboards, UI/UX, and pixel assets. Mark Ariagno and Tyra Haugen designed the game, with Mark creating the 3D environment. Garrett Oamek handled all Unity implementation. Kristen Xu produced the project and created background NPC sprites; Kristen and Garrett developed the narrative.</p>
+            </div>
+        </section>
+
+        <section class="case-section" id="visual-language" aria-labelledby="visual-language-title">
+            <div class="case-section-head">
+                <div><p class="eyebrow">01 · Visual language</p><h2 id="visual-language-title">A shared visual language</h2></div>
+                <p class="case-section-description">My moodboards gathered visual references for the project. The interface work shown here carries the wordmark, circuit pattern, and angled shapes through combat and menus.</p>
+            </div>
+                <div class="case-gallery redacted-asset-gallery redacted-identity-gallery">
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/white-wordmark.png" alt="White wordmark" width="3265" height="607" loading="lazy" decoding="async"></div><figcaption>White wordmark</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/red-wordmark.png" alt="Red wordmark" width="3265" height="607" loading="lazy" decoding="async"></div><figcaption>Red wordmark</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/redacted-sticker.png" alt="Redacted sticker" width="2160" height="2160" loading="lazy" decoding="async"></div><figcaption>Redacted sticker</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/red-circuit-background.png" alt="Circuit background" width="3840" height="2160" loading="lazy" decoding="async"></div><figcaption>Circuit background</figcaption></figure>
+                </div>
+        </section>
+
+        <section class="case-section" id="combat" aria-labelledby="combat-title">
+            <div class="case-section-head">
+                <div><p class="eyebrow">02 · In-game</p><h2 id="combat-title">The combat interface</h2></div>
+                <p class="case-section-description">Words are the player’s actions. The combat interface needs to connect word selection and combinations with the gauge, health, and feedback from each move.</p>
+            </div>
+            <ol class="redacted-combat-steps" aria-label="Reading the combat interface">
+                <li><span class="eyebrow">01 · Choose</span><h3>Select a word</h3><p>The selection area shows available words and prompts for confirming or removing a choice.</p></li>
+                <li><span class="eyebrow">02 · Combine</span><h3>Build an action</h3><p>Selected words form combinations, with the gauge displayed beneath the action area.</p></li>
+                <li><span class="eyebrow">03 · Follow</span><h3>Read the result</h3><p>Battle updates, health values, and effect sprites communicate what happens when an action executes.</p></li>
+            </ol>
+            <div class="case-gallery case-gallery-two">
+                <figure><img src="assets/redacted/web/combat-select.webp" alt="Combat selection state with the green Heal word selected and prompts to confirm or remove it" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Game build · Selecting a word</figcaption></figure>
+                <figure><img src="assets/redacted/web/combat-execute.webp" alt="Combat execution state showing a Resist and Fight word combination and a highlighted timing gauge" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Game build · Executing a word combination</figcaption></figure>
+            </div>
+            <div class="redacted-asset-group">
+                <h3>The pieces behind the combat screen</h3>
+                <p class="case-section-description">Separate PNG assets bring the player portrait, enemy label, gauge, and battle updates into the HUD.</p>
+                <div class="case-gallery redacted-asset-gallery redacted-hud-gallery">
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/protag-battle-box.png" alt="Player portrait panel" width="289" height="310" loading="lazy" decoding="async"></div><figcaption>Player portrait panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/enemy-name-box.png" alt="Enemy name panel" width="500" height="75" loading="lazy" decoding="async"></div><figcaption>Enemy name panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/gauge-combo.png" alt="Combat gauge frame" width="3846" height="757" loading="lazy" decoding="async"></div><figcaption>Combat gauge frame</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/gauge-indicator.png" alt="Circuit chip icon" width="1256" height="1256" loading="lazy" decoding="async"></div><figcaption>Circuit chip icon</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/dialogue-box.png" alt="Battle update panel" width="3989" height="771" loading="lazy" decoding="async"></div><figcaption>Battle update panel</figcaption></figure>
+                </div>
+            </div>
+            <div class="redacted-asset-group">
+                <h3>Words &amp; combat feedback</h3>
+                <p class="case-section-description">The word panels share an angled shape across four colors. Distinct icons accompany attack, defense, retaliation, and stagger feedback.</p>
+                <div class="case-gallery redacted-asset-gallery redacted-word-gallery">
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/red-word-box.png" alt="Red word panel" width="1120" height="336" loading="lazy" decoding="async"></div><figcaption>Red word panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/green-word-box.png" alt="Green word panel" width="1120" height="336" loading="lazy" decoding="async"></div><figcaption>Green word panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/blue-word-box.png" alt="Blue word panel" width="1120" height="336" loading="lazy" decoding="async"></div><figcaption>Blue word panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/purple-word-box.png" alt="Purple word panel" width="1120" height="336" loading="lazy" decoding="async"></div><figcaption>Purple word panel</figcaption></figure>
+                </div>
+                <div class="case-gallery redacted-asset-gallery redacted-icon-gallery">
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/attack-icon.png" alt="Attack icon" width="1630" height="1823" loading="lazy" decoding="async"></div><figcaption>Attack icon</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/shield-icon.png" alt="Defense icon" width="1138" height="1329" loading="lazy" decoding="async"></div><figcaption>Defense icon</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/retaliate-icon.png" alt="Retaliation icon" width="1423" height="1237" loading="lazy" decoding="async"></div><figcaption>Retaliation icon</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/staggered.png" alt="Stagger icon" width="2160" height="2160" loading="lazy" decoding="async"></div><figcaption>Stagger icon</figcaption></figure>
+                </div>
+            </div>
+            <div class="redacted-asset-group">
+                <h3>Combat effect sprites</h3>
+                <p class="case-section-description">These pixel sprite sheets show the frame sequences behind the combat effects, connecting the interface’s word choices with feedback in the battle scene.</p>
+                <div class="case-gallery redacted-sprite-gallery redacted-effects-gallery">
+                    <figure><div class="redacted-effect-preview"><img src="assets/redacted/web/effects/fight.png" alt="Fight effect sprite sheet with four frames of red impact shapes" width="256" height="64" style="--effect-frames: 4;" loading="lazy" decoding="async"></div><figcaption>Fight · 4 frames</figcaption></figure>
+                    <figure><div class="redacted-effect-preview"><img src="assets/redacted/web/effects/defense.png" alt="Defense effect sprite sheet with eight frames of a blue shield" width="512" height="64" style="--effect-frames: 8;" loading="lazy" decoding="async"></div><figcaption>Defense · 8 frames</figcaption></figure>
+                    <figure><div class="redacted-effect-preview"><img src="assets/redacted/web/effects/green.png" alt="Green combat effect sprite sheet with four frames of diamond-shaped particles" width="256" height="64" style="--effect-frames: 4;" loading="lazy" decoding="async"></div><figcaption>Green effect · 4 frames</figcaption></figure>
+                    <figure><div class="redacted-effect-preview"><img src="assets/redacted/web/effects/status.png" alt="Status effect sprite sheet with two frames of purple arcs" width="128" height="64" style="--effect-frames: 2;" loading="lazy" decoding="async"></div><figcaption>Status effect · 2 frames</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-section" id="progression" aria-labelledby="progression-title">
+            <div class="case-section-head">
+                <div><p class="eyebrow">03 · In-game</p><h2 id="progression-title">Menus &amp; progression</h2></div>
+                <p class="case-section-description">Tyra and Mark’s planning linked the skill tree, word details, and deck builder. My UI work gives those systems a visual form, with Garrett implementing the screens in Unity.</p>
+            </div>
+            <div class="redacted-asset-group redacted-planning-context">
+                <h3>Making progression discoverable</h3>
+                <p class="case-section-description">The shared board outlined showing the shape of the skill tree while keeping distant word details hidden. Words connected to a known skill would reveal their effects and combinations. It also described inspecting a word’s details and adding or removing words from a deck.</p>
+                <p class="redacted-contribution-note">Game design: Tyra Haugen &amp; Mark Ariagno · UI/UX: Connor Oamek · Unity implementation: Garrett Oamek</p>
+            </div>
+            <div class="case-gallery case-gallery-two">
+                <figure><img src="assets/redacted/web/skill-details.webp" alt="Redacted skill tree with a Rage information panel, colored skill nodes, memory counts, and a deck builder" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Game build · Skill details and deck builder</figcaption></figure>
+                <figure><img src="assets/redacted/web/skill-unlocked.webp" alt="Redacted skill tree after learning Rage, with the selected node outlined and an unlock message on the left" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Game build · Unlocking a skill</figcaption></figure>
+            </div>
+            <div class="case-gallery case-gallery-full redacted-gallery-followup">
+                <figure><img src="assets/redacted/web/pause-menu.webp" alt="Redacted pause menu with Skills selected above System, a red pixel portrait, and keyboard navigation prompts" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Game build · Pause menu</figcaption></figure>
+            </div>
+            <div class="redacted-asset-group">
+                <h3>Components for progression</h3>
+                <p class="case-section-description">Chip-shaped nodes and RAM-shaped panels carry the circuit motif into the progression interface, with matching red, green, blue, and purple variants.</p>
+                <div class="case-gallery redacted-asset-gallery redacted-node-gallery">
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/red-cpu-box.png" alt="Red skill node" width="1222" height="1222" loading="lazy" decoding="async"></div><figcaption>Red skill node</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/green-cpu-box.png" alt="Green skill node" width="1222" height="1222" loading="lazy" decoding="async"></div><figcaption>Green skill node</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/blue-cpu-box.png" alt="Blue skill node" width="1222" height="1222" loading="lazy" decoding="async"></div><figcaption>Blue skill node</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/purple-cpu-box.png" alt="Purple skill node" width="1222" height="1222" loading="lazy" decoding="async"></div><figcaption>Purple skill node</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/red-ram.png" alt="Red RAM panel" width="2339" height="629" loading="lazy" decoding="async"></div><figcaption>Red RAM panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/green-ram.png" alt="Green RAM panel" width="2339" height="629" loading="lazy" decoding="async"></div><figcaption>Green RAM panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/blue-ram.png" alt="Blue RAM panel" width="2339" height="629" loading="lazy" decoding="async"></div><figcaption>Blue RAM panel</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/purple-ram.png" alt="Purple RAM panel" width="2339" height="629" loading="lazy" decoding="async"></div><figcaption>Purple RAM panel</figcaption></figure>
+                </div>
+            </div>
+            <div class="redacted-asset-group">
+                <h3>Menu selection states</h3>
+                <p class="case-section-description">The Skills and System graphics use dark and white treatments for the menu states shown in the pause screen.</p>
+                <div class="case-gallery redacted-asset-gallery redacted-menu-gallery">
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/skills-grey.png" alt="Skills · Dark state" width="1251" height="403" loading="lazy" decoding="async"></div><figcaption>Skills · Dark state</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/skills-white.png" alt="Skills · White state" width="1937" height="622" loading="lazy" decoding="async"></div><figcaption>Skills · White state</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/system-gray.png" alt="System · Dark state" width="1251" height="403" loading="lazy" decoding="async"></div><figcaption>System · Dark state</figcaption></figure>
+                    <figure><div class="redacted-asset-preview"><img src="assets/redacted/web/ui/system-white.png" alt="System · White state" width="1937" height="622" loading="lazy" decoding="async"></div><figcaption>System · White state</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <aside class="redacted-playtest-note" aria-labelledby="playtest-title">
+            <div>
+                <p class="eyebrow">Team playtest · November 19, 2026</p>
+                <h2 id="playtest-title">Making word choices easier to read.</h2>
+            </div>
+            <div>
+                <p>Class playtesting surfaced confusion about which words could combine and what those combinations did. Players also wanted clearer word selection and more distinct icons.</p>
+                <p>The team’s development log proposed clearer descriptions, tutorial prompts that give players time to read, and consistent healing colors.</p>
+                <a class="redacted-text-link" href="https://haugdigity.itch.io/redacted/devlog/1809024/playtest-2" target="_blank" rel="noopener noreferrer">Read the team’s playtest notes <span aria-hidden="true">↗</span></a>
+            </div>
+        </aside>
+
+        <section class="case-section" id="concepts" aria-labelledby="concepts-title">
+            <div class="case-section-head">
+                <div><p class="eyebrow">04 · Design work</p><h2 id="concepts-title">Interface concepts</h2></div>
+                <p class="case-section-description">My interface concepts for the title screen, combat, pause menu, and skill tree. Garrett implemented the designs and assets in Unity; the build captures above show the in-game screens.</p>
+            </div>
+            <div class="case-gallery case-gallery-two">
+                <figure class="redacted-menu-video">
+                    <button class="redacted-video-trigger" type="button" aria-label="Enlarge the animated title screen" aria-haspopup="dialog" aria-controls="menu-video-viewer">
+                    <video autoplay muted loop playsinline preload="metadata" poster="assets/redacted/web/start-menu-concept.webp" src="assets/redacted/web/videos/start-menu.mp4" width="1920" height="1080" aria-labelledby="menu-video-caption">
+                        <a href="assets/redacted/web/videos/start-menu.mp4">Watch the Redacted title menu animation</a>
+                    </video>
+                    <span class="redacted-video-hint" aria-hidden="true">View larger ↗</span>
+                    </button>
+                    <figcaption class="redacted-video-caption"><span id="menu-video-caption">Concept · Animated title screen</span><button class="redacted-video-pause" type="button">Pause animation</button></figcaption>
+                </figure>
+                <figure><img src="assets/redacted/web/combat-concept.webp" alt="Combat interface concept showing an enemy header, two Fight words in a combo, action choices, and a gauge" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Concept · Combat interface</figcaption></figure>
+                <figure><img src="assets/redacted/web/pause-menu-concept.webp" alt="Pause menu concept with Skills, Quests, and System choices beside a red pixel portrait" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Concept · Pause menu</figcaption></figure>
+                <figure><img src="assets/redacted/web/skill-tree-concept.webp" alt="Skill tree concept with progression rewards on the left, connected skill nodes in the center, and a deck builder on the right" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Concept · Skill tree and deck builder</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="case-section" id="sprites" aria-labelledby="sprites-title">
+            <div class="case-section-head">
+                <div><p class="eyebrow">05 · Pixel art</p><h2 id="sprites-title">Character assets</h2></div>
+                <p class="case-section-description">Pixel character assets for the protagonist and enemies, shown as complete sprite sheets. Select a sheet to view it larger.</p>
+            </div>
+            <div class="case-gallery redacted-sprite-gallery">
+                <figure><div class="redacted-sprite-preview"><img src="assets/redacted/web/protagonist.png" alt="Protagonist pixel character sprite sheet with twelve frames" width="552" height="46" loading="lazy" decoding="async"></div><figcaption>Protagonist · Sprite sheet</figcaption></figure>
+                <figure><div class="redacted-sprite-preview"><img src="assets/redacted/web/helmet-enemy-round.png" alt="Enemy sprite sheet with a rounded red helmet, showing twelve frames" width="768" height="64" loading="lazy" decoding="async"></div><figcaption>Helmeted enemy · Variant 01</figcaption></figure>
+                <figure><div class="redacted-sprite-preview"><img src="assets/redacted/web/helmet-enemy.png" alt="Enemy sprite sheet with a horned red helmet, showing twelve frames" width="768" height="64" loading="lazy" decoding="async"></div><figcaption>Helmeted enemy · Variant 02</figcaption></figure>
+                <figure><div class="redacted-sprite-preview"><img src="assets/redacted/web/helmet-enemy-visor.png" alt="Enemy sprite sheet with a red helmet and dark visor, showing twelve frames" width="768" height="64" loading="lazy" decoding="async"></div><figcaption>Helmeted enemy · Variant 03</figcaption></figure>
+                <figure><div class="redacted-sprite-preview"><img src="assets/redacted/web/helmet-enemy-dark.png" alt="Enemy sprite sheet with a red helmet and dark uniform, showing twelve frames" width="768" height="64" loading="lazy" decoding="async"></div><figcaption>Helmeted enemy · Variant 04</figcaption></figure>
+                <figure><div class="redacted-sprite-preview"><img src="assets/redacted/web/boss.png" alt="Boss pixel character sprite sheet with twelve frames" width="768" height="64" loading="lazy" decoding="async"></div><figcaption>Boss · Sprite sheet</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="case-close redacted-project-close" aria-label="Game link and team credits">
+            <div>
+                <p>Explore Redacted.</p>
+                <p class="redacted-team-credit">Class team project · Fall 2026 · Built in Unity</p>
+            </div>
+            <a class="redacted-play-link" href="https://haugdigity.itch.io/redacted" target="_blank" rel="noopener noreferrer">View the game on itch.io <span aria-hidden="true"><svg class="site-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+            <dl class="redacted-team-roles">
+                <div><dt>Tyra Haugen &amp; Mark Ariagno</dt><dd><strong>Game design</strong><p>Designed the gameplay systems, including skill-tree and deck-builder behavior. Mark also created the 3D environment.</p></dd></div>
+                <div><dt>Connor Oamek</dt><dd><strong>Moodboards, UI/UX &amp; pixel assets</strong><p>Created visual references, interface concepts, UI graphics, character sprites, and combat effects.</p></dd></div>
+                <div><dt>Garrett Oamek</dt><dd><strong>Unity implementation &amp; narrative</strong><p>Implemented the project’s systems, interfaces, and assets in Unity, and worked on the narrative with Kristen.</p></dd></div>
+                <div><dt>Kristen Xu</dt><dd><strong>Producer, narrative &amp; NPC sprites</strong><p>Served as producer, worked on the narrative with Garrett, and created background NPC sprites.</p></dd></div>
+            </dl>
+        </section>
+
+        <div class="footer-bottom">
+            <a href="index.html#top">Connor Oamek © 2026</a>
+            <a href="index.html#work">Back to All Work <span aria-hidden="true"><svg class="site-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+            <a class="back-to-top" href="#top">Back to top <span aria-hidden="true"><svg class="site-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6 6"/></svg></span></a>
+        </div>
+    </main>
+    <dialog class="redacted-video-viewer" id="menu-video-viewer" aria-label="Animated title screen">
+        <button class="image-lightbox-close" type="button" aria-label="Close video viewer" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <video muted loop playsinline controls preload="none" poster="assets/redacted/web/start-menu-concept.webp" src="assets/redacted/web/videos/start-menu.mp4" width="1920" height="1080" aria-label="Redacted animated title screen"></video>
+    </dialog>
+    <script src="script.js"></script>
+    <script src="redacted.js"></script>
+</body>
+</html>

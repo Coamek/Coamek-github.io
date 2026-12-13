@@ -1,2 +1,7 @@
 __pycache__/
 .venv/
+
+# Local Redacted working files; publish the selected exports in web/.
+/assets/redacted/GD2/
+/assets/redacted/Fonts/
+/assets/redacted/UI/

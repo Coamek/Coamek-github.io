@@ -768,6 +768,7 @@ a:focus-visible {
 .badgers-page .site-header,
 .made-hoops-page .site-header,
 .school-personal-page .site-header,
+.redacted-page .site-header,
 .marathon-page .site-header,
 .sonics-page .site-header,
 .photography-page .site-header {
@@ -3127,6 +3128,10 @@ body.school-personal-page {
 .image-redacted {
     background: #202320;
     color: #f2f0e9;
+}
+
+.image-redacted img {
+    object-fit: contain;
 }
 
 .image-marathon-ux {
