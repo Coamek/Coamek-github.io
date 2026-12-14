@@ -5,12 +5,13 @@ select the Redacted card under UI/UX Design.
 
 The introduction credits a class team project and Connor's role in moodboards,
 UI/UX, and pixel asset creation, with a game overview, download links, and team credits.
-Collaboration credits identify game design by Tyra Haugen and Mark Ariagno,
+The project details list Adobe Photoshop as Connor's software and Unity as the game engine.
+Collaboration credits identify combat system design by Tyra Haugen and Mark Ariagno,
 the 3D environment by Mark, Connor's visual work, and Garrett Oamek's Unity implementation.
 Kristen Xu is credited as producer and background NPC sprite artist. Narrative is
 credited to Kristen and Garrett in the collaboration section and closing credits.
-The public page does not link to the team's Miro board; its source reference below
-is retained for project documentation.
+The progression copy describes the team's design plans directly, without referring
+readers to external planning materials.
 The hero uses the red Redacted wordmark with a black subtitle. The page's text
 uses Oxanium from `web/fonts/`, a similar angular font with distinct lowercase
 letters. KH Interference was replaced because its lowercase characters display
@@ -73,8 +74,12 @@ Build screenshot sources, listed by their filename endings:
 Add Connor's specific design decisions and workflow when those details are
 available. The team playtest feedback is identified as team feedback, and the
 proposed improvements are not presented as completed changes or individual results.
-Connor confirmed that only the moodboards on the Miro board were his, the other
-planning material was Tyra and Mark's, and Garrett handled all Unity implementation.
+Connor confirmed that the moodboards were his, Tyra and Mark designed the combat
+system, and Garrett handled all Unity implementation.
+The progression design called for skill-tree visibility, adjacent-word details and
+effects, inspecting words, and adding/removing words from a deck. The page presents
+these as planning, not as verified current behavior. Contribution credits were
+supplied by Connor.
 
 ## Public project sources
 
@@ -83,10 +88,6 @@ planning material was Tyra and Mark's, and Garrett handled all Unity implementat
 - [Playtest 2](https://haugdigity.itch.io/redacted/devlog/1809024/playtest-2): the
   November 19 class feedback about combination clarity and word selection, plus
   proposed tutorial, description, and healing-color improvements.
-- [Shared Miro board](https://miro.com/app/live-embed/uXjVHl7VNUI=/?embedMode=view_only_without_ui&moveToViewport=-22476%2C-12370%2C46135%2C24119&embedId=667177190547):
-  skill-tree visibility, adjacent-word details and effects, inspecting words,
-  and adding/removing words from a deck. The page presents these as planning,
-  not as verified current behavior. Contribution credits were supplied by Connor.
 
-The itch.io pages and Miro board were read on December 12, 2026. The game page's platform download
+The itch.io pages were read on December 12, 2026. The game page's platform download
 links are used rather than linking to a specific build archive.

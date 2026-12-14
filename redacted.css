@@ -145,11 +145,16 @@ body.redacted-page {
 }
 
 .redacted-page .case-meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
     margin-top: 36px;
     padding: 20px 0;
     border-top: 1px solid var(--rule);
     border-bottom: 0;
+}
+
+.redacted-page .case-meta > div:last-child {
+    grid-column: auto;
 }
 
 .redacted-page .case-meta-label {
@@ -686,6 +691,10 @@ body.redacted-page {
 }
 
 @media (max-width: 800px) {
+    .redacted-page .case-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .redacted-page .case-section-head,
     .redacted-asset-group,
     .redacted-playtest-note {
