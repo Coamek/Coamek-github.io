@@ -9,6 +9,72 @@
     "18130646782823339": { "title": "Wisconsin vs. Minnesota State", "date": "2026-10-16" }
   },
   "image_splits": {
+    "17940345720126123": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [0, 4],
+        "bottom": [4, 2]
+      },
+      "alt_top": "Wisconsin basketball player reaching toward the basket during warmups",
+      "alt_bottom": "Wisconsin men's basketball team huddling at center court before facing Delaware"
+    },
+    "17969499303236323": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [0, 4],
+        "bottom": [4, 0]
+      },
+      "alt_top": "Wisconsin hockey player number 22 following through with her stick against St. Thomas",
+      "alt_bottom": "Wisconsin hockey player number 21 skating with her stick on the ice against St. Thomas"
+    },
+    "17985095031133635": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [0, 4],
+        "bottom": [4, 0]
+      },
+      "alt_top": "Wisconsin and St. Thomas hockey players battling in front of the goal",
+      "alt_bottom": "Wisconsin hockey player number 8 skating beside a St. Thomas defender"
+    },
+    "18432406591153089": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [4, 4],
+        "bottom": [4, 0]
+      },
+      "alt_top": "Wisconsin hockey player carving a turn with the puck ahead of a Union College defender",
+      "alt_bottom": "Wisconsin hockey player skating with the puck beside a Union College defender"
+    },
+    "18158308876533507": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [2, 4],
+        "bottom": [4, 0]
+      },
+      "alt_top": "Black-and-white photograph of a broken hockey stick on the ice",
+      "alt_bottom": "Black-and-white photograph of a Reebok hockey puck resting on the goal net"
+    },
+    "18460606057120956": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [2, 2],
+        "bottom": [2, 0]
+      }
+    },
+    "18135726350491613": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [4, 1],
+        "bottom": [5, 0]
+      }
+    },
+    "18294473383295539": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [4, 0],
+        "bottom": [5, 0]
+      }
+    },
     "17998730898073198": {
       "at": 0.5,
       "alt_top": "Wisconsin and Bemidji State players tracking the puck near the boards",

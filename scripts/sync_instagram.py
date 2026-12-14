@@ -25,6 +25,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
+from photography_order import apply_saved_orders
+
 
 CATEGORIES = ("basketball", "hockey", "media-day", "personal")
 MARKER_KEYS = ("basketball", "hockey", "media-day", "personal-vertical", "personal-wide")
@@ -1252,6 +1254,10 @@ def run(root: Path, render_only: bool = False, token: str | None = None, api=Non
             changed = manifest["photos"] != original_photos
             game_pages = {}
             output = render_html(html, manifest["photos"], config["game_overrides"], game_pages, personal_figures, game_extras)
+            try:
+                output = apply_saved_orders(root, output, game_pages)
+            except ValueError as error:
+                raise SyncError(str(error)) from None
             commit_sync(staged_files, html_path, output,
                         manifest_path if changed else None, manifest if changed else None, game_pages)
         return manifest
@@ -1264,6 +1270,10 @@ def run(root: Path, render_only: bool = False, token: str | None = None, api=Non
         apply_image_splits(root, updated, config["image_splits"], Path(staging), staged)
         game_pages = {}
         output = render_html(html, updated["photos"], config["game_overrides"], game_pages, personal_figures, game_extras)
+        try:
+            output = apply_saved_orders(root, output, game_pages)
+        except ValueError as error:
+            raise SyncError(str(error)) from None
         commit_sync(staged, html_path, output, manifest_path, updated, game_pages)
     return updated
 

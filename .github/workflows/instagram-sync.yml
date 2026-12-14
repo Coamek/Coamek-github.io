@@ -16,6 +16,7 @@ on:
       - 'assets/**'
       - 'data/instagram-*.json'
       - 'data/photography-*.html'
+      - 'data/photography-orders.json'
       - 'scripts/**'
       - '.github/workflows/instagram-sync.yml'
 

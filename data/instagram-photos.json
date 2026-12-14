@@ -117,15 +117,23 @@
           "part": "top",
           "src": "assets/photography/web/instagram/18460606057120956-top.png",
           "width": 1350,
-          "height": 900,
-          "alt": "badgers women’s hockey vs. union college - 11/28/26 (top photograph)"
+          "height": 896,
+          "alt": "badgers women’s hockey vs. union college - 11/28/26 (top photograph)",
+          "trim_rows": [
+            2,
+            2
+          ]
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/18460606057120956-bottom.png",
           "width": 1350,
-          "height": 900,
-          "alt": "badgers women’s hockey vs. union college - 11/28/26 (bottom photograph)"
+          "height": 898,
+          "alt": "badgers women’s hockey vs. union college - 11/28/26 (bottom photograph)",
+          "trim_rows": [
+            2,
+            0
+          ]
         }
       ],
       "split_at": 0.5
@@ -160,7 +168,32 @@
       "game": {
         "title": "Wisconsin vs. Union College",
         "date": "2026-11-28"
-      }
+      },
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/18158308876533507-top.png",
+          "width": 1350,
+          "height": 894,
+          "alt": "Black-and-white photograph of a broken hockey stick on the ice",
+          "trim_rows": [
+            2,
+            4
+          ]
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/18158308876533507-bottom.png",
+          "width": 1350,
+          "height": 896,
+          "alt": "Black-and-white photograph of a Reebok hockey puck resting on the goal net",
+          "trim_rows": [
+            4,
+            0
+          ]
+        }
+      ],
+      "split_at": 0.5
     },
     {
       "id": "18082726544585233",
@@ -208,7 +241,32 @@
       "game": {
         "title": "Wisconsin vs. Union College",
         "date": "2026-11-28"
-      }
+      },
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/18432406591153089-top.png",
+          "width": 1350,
+          "height": 892,
+          "alt": "Wisconsin hockey player carving a turn with the puck ahead of a Union College defender",
+          "trim_rows": [
+            4,
+            4
+          ]
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/18432406591153089-bottom.png",
+          "width": 1350,
+          "height": 896,
+          "alt": "Wisconsin hockey player skating with the puck beside a Union College defender",
+          "trim_rows": [
+            4,
+            0
+          ]
+        }
+      ],
+      "split_at": 0.5
     },
     {
       "id": "18083426831412204",
@@ -284,15 +342,23 @@
           "part": "top",
           "src": "assets/photography/web/instagram/18135726350491613-top.png",
           "width": 3071,
-          "height": 2048,
-          "alt": "badgers women’s hockey vs. union college - 11/28/26 (top photograph)"
+          "height": 2043,
+          "alt": "badgers women’s hockey vs. union college - 11/28/26 (top photograph)",
+          "trim_rows": [
+            4,
+            1
+          ]
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/18135726350491613-bottom.png",
           "width": 3071,
-          "height": 2048,
-          "alt": "badgers women’s hockey vs. union college - 11/28/26 (bottom photograph)"
+          "height": 2043,
+          "alt": "badgers women’s hockey vs. union college - 11/28/26 (bottom photograph)",
+          "trim_rows": [
+            5,
+            0
+          ]
         }
       ]
     },
@@ -338,15 +404,23 @@
           "part": "top",
           "src": "assets/photography/web/instagram/18294473383295539-top.png",
           "width": 3071,
-          "height": 2048,
-          "alt": "badgers women’s hockey vs. union college - 11/28/26 (top photograph)"
+          "height": 2044,
+          "alt": "badgers women’s hockey vs. union college - 11/28/26 (top photograph)",
+          "trim_rows": [
+            4,
+            0
+          ]
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/18294473383295539-bottom.png",
           "width": 3071,
-          "height": 2048,
-          "alt": "badgers women’s hockey vs. union college - 11/28/26 (bottom photograph)"
+          "height": 2043,
+          "alt": "badgers women’s hockey vs. union college - 11/28/26 (bottom photograph)",
+          "trim_rows": [
+            5,
+            0
+          ]
         }
       ]
     },
@@ -1326,7 +1400,32 @@
       "game": {
         "title": "Wisconsin vs. St. Thomas",
         "date": "2026-11-14"
-      }
+      },
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/17969499303236323-top.png",
+          "width": 1350,
+          "height": 896,
+          "alt": "Wisconsin hockey player number 22 following through with her stick against St. Thomas",
+          "trim_rows": [
+            0,
+            4
+          ]
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/17969499303236323-bottom.png",
+          "width": 1350,
+          "height": 896,
+          "alt": "Wisconsin hockey player number 21 skating with her stick on the ice against St. Thomas",
+          "trim_rows": [
+            4,
+            0
+          ]
+        }
+      ],
+      "split_at": 0.5
     },
     {
       "id": "18106744175039892",
@@ -1374,7 +1473,32 @@
       "game": {
         "title": "Wisconsin vs. St. Thomas",
         "date": "2026-11-14"
-      }
+      },
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/17985095031133635-top.png",
+          "width": 1350,
+          "height": 896,
+          "alt": "Wisconsin and St. Thomas hockey players battling in front of the goal",
+          "trim_rows": [
+            0,
+            4
+          ]
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/17985095031133635-bottom.png",
+          "width": 1350,
+          "height": 896,
+          "alt": "Wisconsin hockey player number 8 skating beside a St. Thomas defender",
+          "trim_rows": [
+            4,
+            0
+          ]
+        }
+      ],
+      "split_at": 0.5
     },
     {
       "id": "18104950928638730",
@@ -2252,7 +2376,32 @@
       "game": {
         "title": "Wisconsin vs. Delaware",
         "date": "2026-11-06"
-      }
+      },
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/17940345720126123-top.png",
+          "width": 1350,
+          "height": 896,
+          "alt": "Wisconsin basketball player reaching toward the basket during warmups",
+          "trim_rows": [
+            0,
+            4
+          ]
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/17940345720126123-bottom.png",
+          "width": 1350,
+          "height": 894,
+          "alt": "Wisconsin men's basketball team huddling at center court before facing Delaware",
+          "trim_rows": [
+            4,
+            2
+          ]
+        }
+      ],
+      "split_at": 0.5
     },
     {
       "id": "18124318534981846",

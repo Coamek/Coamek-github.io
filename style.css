@@ -2602,6 +2602,10 @@ body.school-personal-page {
     margin-top: 0;
 }
 
+.photography-page .photography-hero-layout .case-lede + .case-lede {
+    margin-top: 20px;
+}
+
 .photography-page .photography-game-index {
     display: flex;
     flex-direction: column;
@@ -2857,6 +2861,21 @@ body.school-personal-page {
     font-size: 14px;
 }
 
+.photo-gallery-note {
+    max-width: 760px;
+    margin-top: 24px;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.photo-gallery-note p {
+    margin: 0;
+}
+
+.photo-gallery-note p + p {
+    margin-top: 16px;
+}
+
 @media (max-width: 900px) {
     .photography-index-page .photo-collection-section {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2897,7 +2916,7 @@ body.school-personal-page {
     white-space: nowrap;
 }
 
-/* Keep landscapes compact while balancing photographs into shared rows. */
+/* Balance natural image proportions into full-width rows, including the final row. */
 .photography-page .photo-gallery > :is(.instagram-photo-horizontal, .basketball-photo-horizontal, .hockey-photo-horizontal) {
     grid-column: span 2;
 }
@@ -2906,14 +2925,6 @@ body.school-personal-page {
     --gallery-columns: 4;
     display: block;
     margin-bottom: 0;
-}
-
-.photography-page .photo-flow:where(.basketball-gallery) {
-    --gallery-columns: 3;
-}
-
-.photography-page .photo-flow:where(.photo-gallery-wide) {
-    --gallery-columns: 2;
 }
 
 .photography-page .photo-flow .photo-row {
@@ -2927,32 +2938,65 @@ body.school-personal-page {
 }
 
 .photography-page .photo-row > figure {
-    flex: var(--photo-share) 1 0%;
+    flex: var(--photo-share) 1 0px;
     min-width: 0;
     margin: 0;
+}
+
+.photography-page .photo-row > figure > img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+}
+
+.photo-best-hits-preview {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(6px, 1vw, 14px);
+    aspect-ratio: 3 / 1;
+    overflow: hidden;
+    background: var(--paper);
+}
+
+.photo-best-hits-preview > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.photo-best-hits-empty {
+    grid-column: 1 / -1;
+    align-self: center;
+    justify-self: center;
+    margin: 0;
+    color: var(--muted);
+}
+
+.photo-best-hits-card .photo-best-hits-heading {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 20px 0 12px;
+}
+
+.photo-best-hits-jump {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 15px;
 }
 
 @media (max-width: 900px) {
     .photography-page .photo-flow {
         --gallery-columns: 3;
     }
-
-    .photography-page .photo-flow:where(.photo-gallery-wide) {
-        --gallery-columns: 2;
-    }
 }
 
 @media (max-width: 600px) {
-    .photography-page .photo-flow {
-        --gallery-columns: 2;
-    }
-
-    .photography-page .photo-flow:where(.photo-gallery-wide) {
-        --gallery-columns: 1;
-    }
-}
-
-@media (max-width: 400px) {
     .photography-page .photo-flow {
         --gallery-columns: 1;
     }
