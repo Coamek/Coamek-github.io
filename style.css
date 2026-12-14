@@ -406,6 +406,7 @@ a:focus-visible {
     place-items: center;
     border-radius: 50%;
     background: var(--paper);
+    color: var(--ink);
     font-size: 11px;
     font-weight: 600;
 }
@@ -3170,17 +3171,81 @@ body.school-personal-page {
 }
 
 .image-redacted {
-    background: #202320;
+    display: grid;
+    place-items: center;
+    background: #000 url("assets/redacted/web/ui/red-circuit-background.png") center / cover no-repeat;
     color: #f2f0e9;
 }
 
 .image-redacted img {
+    width: 82%;
+    height: auto;
     object-fit: contain;
 }
 
+@font-face {
+    font-family: "KH Interference";
+    src: url("assets/redacted/web/fonts/kh-interference-bold.otf?v=2") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "KH Interference";
+    src: url("assets/redacted/web/fonts/kh-interference-regular.otf?v=2") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 .image-marathon-ux {
-    background: #d7fa49;
-    color: #1c1d1a;
+    padding: 0;
+    background: #d9d9d7;
+    color: #080808;
+}
+
+.image-marathon-ux > .project-number {
+    z-index: 1;
+}
+
+.marathon-ux-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 34px;
+    font: 400 clamp(9px, 1.7cqw, 12px)/1 "KH Interference", Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.marathon-ux-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4cqw;
+    padding: 12%;
+    text-align: center;
+}
+
+.project-image .marathon-ux-logo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.marathon-ux-headline {
+    margin: 0;
+    font: 700 4.5cqw/1.2 "KH Interference", Arial, sans-serif;
+}
+
+.project:hover .marathon-ux-logo {
+    transform: none;
 }
 
 .project-upcoming-cover .project-number {
