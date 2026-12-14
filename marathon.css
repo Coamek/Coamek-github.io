@@ -52,7 +52,6 @@ body.marathon-page {
     font: 400 17px/1.65 var(--body);
 }
 
-.marathon-page .site-header,
 .marathon-page .footer-bottom,
 .marathon-cover,
 .marathon-context,
@@ -68,7 +67,7 @@ body.marathon-page {
 
 .marathon-page .site-header {
     min-height: var(--site-header-height);
-    border-bottom: var(--marathon-line);
+    margin-inline: var(--site-gutter);
 }
 
 .marathon-page .site-nav a {

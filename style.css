@@ -10,6 +10,7 @@
     --body: "Geist", "SF Pro Text", "Segoe UI", sans-serif;
     --script: "Bodoni Moda", Georgia, serif;
     --site-header-height: 94px;
+    --site-gutter: 5.5vw;
 }
 
 @font-face {
@@ -48,7 +49,7 @@ html {
 
 body {
     margin: 0;
-    padding: 0 5.5vw;
+    padding: 0 var(--site-gutter);
     background: var(--paper);
     color: var(--ink);
     font-family: var(--body);
@@ -685,6 +686,13 @@ a:focus-visible {
     color: var(--accent);
 }
 
+.site-credit {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
 .contact-link {
     margin-bottom: 8px;
     padding-bottom: 8px;
@@ -695,6 +703,16 @@ a:focus-visible {
 
 .contact-link span {
     margin-left: 14px;
+}
+
+.home-header + main .contact-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 56px;
+    padding: 16px 0;
+    border-bottom-width: 2px;
+    font-size: clamp(22px, 4vw, 48px);
+    line-height: 1.25;
 }
 
 .footer-bottom {
@@ -766,14 +784,12 @@ a:focus-visible {
     color: var(--accent);
 }
 
-.badgers-page .site-header,
-.made-hoops-page .site-header,
-.school-personal-page .site-header,
-.redacted-page .site-header,
-.marathon-page .site-header,
-.sonics-page .site-header,
-.photography-page .site-header {
-    grid-template-columns: auto 1fr;
+.case-page .site-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+    border-bottom: 0;
 }
 
 .image-marathon {
@@ -1802,6 +1818,10 @@ body.school-personal-page {
 }
 
 @media (max-width: 900px) {
+    :root {
+        --site-gutter: 32px;
+    }
+
     body {
         padding-right: 32px;
         padding-left: 32px;
@@ -1931,6 +1951,7 @@ body.school-personal-page {
 @media (max-width: 600px) {
     :root {
         --site-header-height: 74px;
+        --site-gutter: 20px;
     }
 
     body {
@@ -2462,6 +2483,7 @@ body.school-personal-page {
 
 @media (max-width: 280px) {
     body {
+        --site-gutter: 12px;
         padding-right: 12px;
         padding-left: 12px;
     }
@@ -3069,6 +3091,7 @@ body.school-personal-page {
     color: #f5f2e7;
     background: #1e504c;
     isolation: isolate;
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .olbrich-cover-identity {
@@ -3083,12 +3106,11 @@ body.school-personal-page {
     text-align: center;
 }
 
-/* Render the transparent stacked brand mark in white on the green cover. */
+/* Original white vector logo on the green cover. */
 .project-image .olbrich-cover-logo {
     width: 100%;
     height: auto;
     object-fit: contain;
-    filter: brightness(0) invert(1);
 }
 
 .olbrich-cover-label {
@@ -3116,6 +3138,10 @@ body.school-personal-page {
     height: auto;
     border-radius: clamp(10px, 1.8vw, 23px);
     object-fit: contain;
+}
+
+.project:hover .olbrich-cover {
+    transform: scale(1.035);
 }
 
 .project:hover .olbrich-cover img {

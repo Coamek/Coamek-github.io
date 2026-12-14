@@ -20,7 +20,6 @@ body.redacted-page {
     font: 400 17px/1.7 var(--body);
 }
 
-.redacted-page .site-header,
 .redacted-page .case-main {
     max-width: 1280px;
     margin-right: auto;

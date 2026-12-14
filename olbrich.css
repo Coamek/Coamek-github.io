@@ -10,7 +10,7 @@ body.olbrich-page {
 }
 
 .olbrich-page .case-main { max-width: 1440px; }
-.olbrich-page .site-header { grid-template-columns: auto minmax(0, 1fr); border-bottom: var(--olbrich-line); }
+.olbrich-page .site-header { grid-template-columns: auto minmax(0, 1fr); }
 .olbrich-page .case-section { padding: 72px 0; }
 .olbrich-page h2 { font-family: var(--display); }
 .olbrich-page p { text-wrap: pretty; }
@@ -87,7 +87,7 @@ body.olbrich-page {
 .olbrich-type-specimens > div:nth-child(3) p { color: #cbfe8d; font-weight: 700; }
 .olbrich-brand { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
 .olbrich-brand .olbrich-foundation-heading { grid-template-columns: 1fr; margin: 0; }
-.olbrich-brand > img { display: block; width: 100%; max-width: 480px; justify-self: center; height: auto; padding: 12px; filter: brightness(0) invert(1); }
+.olbrich-brand > img { display: block; width: 100%; max-width: 480px; justify-self: center; height: auto; padding: 12px; }
 .olbrich-icon-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .olbrich-icon-examples figure, .olbrich-utility-icons figure { margin: 0; }
 .olbrich-icon-examples img { display: block; width: 100%; height: auto; }
