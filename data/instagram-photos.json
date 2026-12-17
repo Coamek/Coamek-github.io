@@ -63,7 +63,37 @@
       "game": {
         "title": "Wisconsin vs. Union College",
         "date": "2026-11-29"
-      }
+      },
+      "split_source": {
+        "src": "assets/photography/web/instagram/17926578486282698-source.png",
+        "width": 3072,
+        "height": 4095
+      },
+      "split_at": 0.5001221001221001,
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/17926578486282698-top.png",
+          "width": 3072,
+          "height": 2044,
+          "alt": "Wisconsin hockey player following through with her stick on open ice against Union College",
+          "trim_rows": [
+            4,
+            0
+          ]
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/17926578486282698-bottom.png",
+          "width": 3072,
+          "height": 2044,
+          "alt": "Wisconsin hockey player number 19 skating toward the puck beside a Union College defender",
+          "trim_rows": [
+            3,
+            0
+          ]
+        }
+      ]
     },
     {
       "id": "18034024220693309",

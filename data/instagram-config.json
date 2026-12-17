@@ -9,6 +9,15 @@
     "18130646782823339": { "title": "Wisconsin vs. Minnesota State", "date": "2026-10-16" }
   },
   "image_splits": {
+    "17926578486282698": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [4, 0],
+        "bottom": [3, 0]
+      },
+      "alt_top": "Wisconsin hockey player following through with her stick on open ice against Union College",
+      "alt_bottom": "Wisconsin hockey player number 19 skating toward the puck beside a Union College defender"
+    },
     "17940345720126123": {
       "at": 0.5,
       "trim_rows": {

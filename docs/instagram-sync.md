@@ -88,7 +88,11 @@ the cached source stays untouched. The manifest records the removed rows and
 updated dimensions. Every sync and offline render reapplies the configured
 trims, including when an export is missing. Omit a half or set `[0, 0]` to keep
 that half untrimmed. The Bemidji State pair uses this setting to exclude its
-export border and split seam.
+export border and split seam. The November 29 Union College slide at carousel
+position 3 also has an explicit split: its similar ice backgrounds obscure the
+scene change. Its full-resolution source is cached, with four rows excluded
+from the top export border and three from the beginning of the bottom photo
+to remove the blended seam.
 
 Use Python 3.11 or newer in a virtual environment:
 
