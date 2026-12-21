@@ -43,15 +43,23 @@
           "part": "top",
           "src": "assets/photography/web/instagram/18139453501792106-top.png",
           "width": 3072,
-          "height": 2048,
-          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (top photograph)"
+          "height": 2046,
+          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (top photograph)",
+          "trim_rows": [
+            0,
+            2
+          ]
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/18139453501792106-bottom.png",
           "width": 3072,
-          "height": 2047,
-          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (bottom photograph)"
+          "height": 2045,
+          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (bottom photograph)",
+          "trim_rows": [
+            2,
+            0
+          ]
         }
       ]
     },
@@ -165,7 +173,24 @@
       "game": {
         "title": "Wisconsin vs. Minnesota Duluth",
         "date": "2026-12-11"
-      }
+      },
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/18140047609579669-top.png",
+          "width": 1350,
+          "height": 900,
+          "alt": "Wisconsin hockey player crouching with her stick across her knees against Minnesota Duluth"
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/18140047609579669-bottom.png",
+          "width": 1350,
+          "height": 900,
+          "alt": "Wisconsin and Minnesota Duluth hockey players falling to the ice while reaching for the puck"
+        }
+      ],
+      "split_at": 0.5
     },
     {
       "id": "18138658915830523",
@@ -257,15 +282,23 @@
           "part": "top",
           "src": "assets/photography/web/instagram/17923484721470614-top.png",
           "width": 3072,
-          "height": 2048,
-          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (top photograph)"
+          "height": 2045,
+          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (top photograph)",
+          "trim_rows": [
+            2,
+            1
+          ]
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/17923484721470614-bottom.png",
           "width": 3072,
-          "height": 2047,
-          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (bottom photograph)"
+          "height": 2045,
+          "alt": "badgers women’s hockey vs. minnesota duluth - 12/11/26 (bottom photograph)",
+          "trim_rows": [
+            2,
+            0
+          ]
         }
       ]
     },

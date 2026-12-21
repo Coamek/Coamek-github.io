@@ -94,6 +94,15 @@ scene change. Its full-resolution source is cached, with four rows excluded
 from the top export border and three from the beginning of the bottom photo
 to remove the blended seam.
 
+The December 11 Minnesota Duluth slide `18140047609579669` also has an explicit
+center split. Its similar ice backgrounds hide the scene change from automatic
+detection, so the crouching player and the players falling to the ice are
+exported as two separate landscape photographs.
+The same gallery's black-and-white slides `17923484721470614` and
+`18139453501792106` have explicit native-resolution edge trims to remove the
+black export row above Murphy and the blended split seams. Their cached sources
+and full image widths remain intact.
+
 Use Python 3.11 or newer in a virtual environment:
 
 ```sh

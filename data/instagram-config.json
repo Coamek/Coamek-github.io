@@ -9,6 +9,25 @@
     "18130646782823339": { "title": "Wisconsin vs. Minnesota State", "date": "2026-10-16" }
   },
   "image_splits": {
+    "17923484721470614": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [2, 1],
+        "bottom": [2, 0]
+      }
+    },
+    "18139453501792106": {
+      "at": 0.5,
+      "trim_rows": {
+        "top": [0, 2],
+        "bottom": [2, 0]
+      }
+    },
+    "18140047609579669": {
+      "at": 0.5,
+      "alt_top": "Wisconsin hockey player crouching with her stick across her knees against Minnesota Duluth",
+      "alt_bottom": "Wisconsin and Minnesota Duluth hockey players falling to the ice while reaching for the puck"
+    },
     "17926578486282698": {
       "at": 0.5,
       "trim_rows": {
