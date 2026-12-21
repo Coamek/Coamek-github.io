@@ -174,23 +174,28 @@
         "title": "Wisconsin vs. Minnesota Duluth",
         "date": "2026-12-11"
       },
+      "split_source": {
+        "src": "assets/photography/web/instagram/18140047609579669-source.png",
+        "width": 3072,
+        "height": 4095
+      },
+      "split_at": 0.5001221001221001,
       "parts": [
         {
           "part": "top",
           "src": "assets/photography/web/instagram/18140047609579669-top.png",
-          "width": 1350,
-          "height": 900,
+          "width": 3072,
+          "height": 2048,
           "alt": "Wisconsin hockey player crouching with her stick across her knees against Minnesota Duluth"
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/18140047609579669-bottom.png",
-          "width": 1350,
-          "height": 900,
+          "width": 3072,
+          "height": 2047,
           "alt": "Wisconsin and Minnesota Duluth hockey players falling to the ice while reaching for the puck"
         }
-      ],
-      "split_at": 0.5
+      ]
     },
     {
       "id": "18138658915830523",
