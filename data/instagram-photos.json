@@ -2,13 +2,291 @@
   "version": 1,
   "photos": [
     {
+      "id": "18236099668335242",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18236099668335242.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 0,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18088849253717373",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18088849253717373.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 1,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18591455173078345",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18591455173078345.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 2,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18116054909185068",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18116054909185068.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 3,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18115908275285330",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18115908275285330.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 4,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "17895909009620821",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/17895909009620821.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 5,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      },
+      "split_source": {
+        "src": "assets/photography/web/instagram/17895909009620821-source.png",
+        "width": 3072,
+        "height": 4095
+      },
+      "split_at": 0.5001221001221001,
+      "parts": [
+        {
+          "part": "top",
+          "src": "assets/photography/web/instagram/17895909009620821-top.png",
+          "width": 3072,
+          "height": 2048,
+          "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26 (top photograph)"
+        },
+        {
+          "part": "bottom",
+          "src": "assets/photography/web/instagram/17895909009620821-bottom.png",
+          "width": 3072,
+          "height": 2047,
+          "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26 (bottom photograph)"
+        }
+      ]
+    },
+    {
+      "id": "18150675991589458",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18150675991589458.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 6,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18154078786560214",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18154078786560214.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 7,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18422519815089330",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18422519815089330.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 8,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18026250566954591",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18026250566954591.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 9,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18153296422604103",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18153296422604103.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 10,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18217190566371720",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18217190566371720.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 11,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18101310695266886",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18101310695266886.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 12,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "18107321372433110",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/18107321372433110.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 13,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "17899431177433605",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/17899431177433605.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 14,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "17894617020479485",
+      "post_id": "18136833694876646",
+      "category": "basketball",
+      "src": "assets/photography/web/instagram/17894617020479485.jpg",
+      "width": 1350,
+      "height": 1800,
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.2 - 12/22/26",
+      "permalink": "https://www.instagram.com/p/Dhn0pnGIB0i/",
+      "timestamp": "2026-12-31T18:01:09+0000",
+      "carousel_position": 15,
+      "game": {
+        "title": "Wisconsin vs. Purdue Fort Wayne Pt.2",
+        "date": "2026-12-22"
+      }
+    },
+    {
       "id": "18151348270606270",
       "post_id": "18003225294021021",
       "category": "basketball",
       "src": "assets/photography/web/instagram/18151348270606270.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 0,
@@ -24,7 +302,7 @@
       "src": "assets/photography/web/instagram/18139269931888765.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 1,
@@ -40,7 +318,7 @@
       "src": "assets/photography/web/instagram/18139406959746790.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 2,
@@ -56,7 +334,7 @@
       "src": "assets/photography/web/instagram/18105380591559132.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 3,
@@ -72,7 +350,7 @@
       "src": "assets/photography/web/instagram/17983417293152017.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 4,
@@ -88,7 +366,7 @@
       "src": "assets/photography/web/instagram/17901020844618027.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 5,
@@ -104,7 +382,7 @@
       "src": "assets/photography/web/instagram/18087817133394860.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 6,
@@ -120,7 +398,7 @@
       "src": "assets/photography/web/instagram/18137224372888028.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 7,
@@ -136,7 +414,7 @@
       "src": "assets/photography/web/instagram/18140406667751023.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 8,
@@ -152,7 +430,7 @@
       "src": "assets/photography/web/instagram/18081451802784127.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 9,
@@ -168,7 +446,7 @@
       "src": "assets/photography/web/instagram/18105889670440063.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 10,
@@ -184,7 +462,7 @@
       "src": "assets/photography/web/instagram/18189130441432749.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 11,
@@ -204,14 +482,14 @@
           "src": "assets/photography/web/instagram/18189130441432749-top.png",
           "width": 3072,
           "height": 2048,
-          "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26 (top photograph)"
+          "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26 (top photograph)"
         },
         {
           "part": "bottom",
           "src": "assets/photography/web/instagram/18189130441432749-bottom.png",
           "width": 3072,
           "height": 2047,
-          "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26 (bottom photograph)"
+          "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26 (bottom photograph)"
         }
       ]
     },
@@ -222,7 +500,7 @@
       "src": "assets/photography/web/instagram/17916681702597841.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 12,
@@ -238,7 +516,7 @@
       "src": "assets/photography/web/instagram/18123317201603292.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 13,
@@ -254,7 +532,7 @@
       "src": "assets/photography/web/instagram/18103638263555076.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 14,
@@ -270,7 +548,7 @@
       "src": "assets/photography/web/instagram/18007934546881176.jpg",
       "width": 1350,
       "height": 1800,
-      "alt": "badgers men’s basketball vs. purdue fort wayne - 12/22/26",
+      "alt": "badgers men’s basketball vs. purdue fort wayne pt.1 - 12/22/26",
       "permalink": "https://www.instagram.com/p/DhjTOCtIPcj/",
       "timestamp": "2026-12-29T23:52:04+0000",
       "carousel_position": 15,
